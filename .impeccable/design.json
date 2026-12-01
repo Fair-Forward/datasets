@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-13T00:00:00Z",
+  "title": "Design System: FAIR Forward Data Catalog",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Greenhouse Emerald", "canonical": "#0c815a", "tonalRamp": ["#052e20", "#06452f", "#075c3e", "#0c815a", "#17a673", "#4cbc90", "#93d4b7", "#e7efeb"] },
+      "primary-light": { "role": "primary", "displayName": "Sprout Emerald", "canonical": "#17a673", "tonalRamp": ["#083f2c", "#0c5c40", "#0f7754", "#17a673", "#3fbc8c", "#74d1ab", "#a9e2c9", "#dcf3e8"] },
+      "gold": { "role": "secondary", "displayName": "Catalyst Gold", "canonical": "#c08a3e", "tonalRamp": ["#3d2a10", "#5c3f18", "#8a5f24", "#c08a3e", "#d0a25e", "#e0bf8c", "#efdcbc", "#faf3e6"] },
+      "canvas": { "role": "neutral", "displayName": "Daylight Canvas", "canonical": "#f6f7f7", "tonalRamp": ["#141a1f", "#2b333a", "#48505a", "#5f6873", "#9aa2ac", "#cdd2d6", "#e3e6e8", "#f6f7f7"] },
+      "card": { "role": "neutral", "displayName": "Specimen White", "canonical": "#ffffff", "tonalRamp": ["#141a1f", "#48505a", "#9aa2ac", "#cdd2d6", "#e3e6e8", "#eef0f1", "#f6f7f7", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Cool Ink", "canonical": "#141a1f", "tonalRamp": ["#141a1f", "#2b333a", "#48505a", "#5f6873", "#9aa2ac", "#cdd2d6", "#e3e6e8", "#f6f7f7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero H1 only. Confident, not shouting; capped below marketing scale." },
+      "headline": { "displayName": "Headline", "purpose": "Stat-strip values and major section titles." },
+      "title": { "displayName": "Title", "purpose": "Card titles and panel subheads." },
+      "body": { "displayName": "Body", "purpose": "Running copy and hero subtitle. Columns capped near 44rem (65-75ch)." },
+      "label": { "displayName": "Label", "purpose": "Chips, nav, meta. Sentence case, never tracked uppercase eyebrows." }
+    },
+    "shadows": [
+      { "name": "rest", "value": "0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02)", "purpose": "Resting card lift. Barely there." },
+      { "name": "hover", "value": "0 8px 24px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04)", "purpose": "Card hover, paired with translateY(-2px). The card rises toward the light." },
+      { "name": "focus", "value": "0 0 0 3px rgba(13,138,95,0.15)", "purpose": "Emerald focus ring on inputs and interactive wells." },
+      { "name": "panel", "value": "-12px 0 40px rgba(20,26,31,0.10)", "purpose": "Detail panel sliding in over the catalog. The one sanctioned real shadow." }
+    ],
+    "motion": [
+      { "name": "fast", "value": "150ms ease-out", "purpose": "Micro-feedback: color and small state shifts." },
+      { "name": "base", "value": "200ms ease-out", "purpose": "Default for buttons, cards, borders, hover lifts." },
+      { "name": "slow", "value": "350ms ease-out", "purpose": "Larger reveals such as the detail panel slide." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "768px" },
+      { "name": "desktop-scale", "value": "1025px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main call to action. Emerald fill, used sparingly for the one primary action in a context.",
+      "html": "<button class=\"ds-btn-primary\">View dataset</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; padding: 0.375rem 0.625rem; border: none; border-radius: var(--radius-md, 10px); background: var(--primary, #0c815a); color: #fff; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(13,138,95,0.15); transition: all 200ms ease-out; } .ds-btn-primary:hover { background: var(--primary-light, #17a673); box-shadow: 0 4px 8px rgba(13,138,95,0.2); } .ds-btn-primary:focus-visible { outline: 2px solid var(--primary, #0c815a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Lower-emphasis action. Emerald tint fill, emerald text, no border.",
+      "html": "<button class=\"ds-btn-secondary\">Insights</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.375rem 0.625rem; border: none; border-radius: var(--radius-md, 10px); background: rgba(13,138,95,0.08); color: var(--primary, #0c815a); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; cursor: pointer; transition: background-color 200ms ease-out; } .ds-btn-secondary:hover { background: rgba(13,138,95,0.12); }"
+    },
+    {
+      "name": "View Details Button",
+      "kind": "button",
+      "refersTo": "button-view-details",
+      "description": "Tertiary action on cards. White fill, hairline border, secondary ink.",
+      "html": "<button class=\"ds-btn-view\">Details</button>",
+      "css": ".ds-btn-view { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.375rem 0.5rem; border: 1px solid var(--border, #e3e6e8); border-radius: var(--radius-md, 10px); background: #fff; color: var(--text-light, #48505a); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; cursor: pointer; transition: all 200ms ease-out; } .ds-btn-view:hover { background: var(--background, #f6f7f7); color: var(--primary, #0c815a); }"
+    },
+    {
+      "name": "Data-type Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Quiet metadata pill on cards. White fill, hairline border, label type.",
+      "html": "<span class=\"ds-chip\">Satellite imagery</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 0.2rem 0.5rem; border: 1px solid var(--border, #e3e6e8); border-radius: 999px; background: #fff; color: var(--text-light, #48505a); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The catalog leaf. Specimen White on Daylight Canvas, hairline border, rises toward the light on hover. Never nested.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-media\"></div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\">Crop type mapping from satellite imagery</h3><p class=\"ds-card-text\">Open dataset for smallholder crop classification in East Africa.</p></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--border-soft, #e7e9eb); border-radius: var(--radius-card, 14px); box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02); cursor: pointer; transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out; } .ds-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04); border-color: var(--border, #e3e6e8); } .ds-card-media { height: 10.5rem; background: linear-gradient(135deg, var(--surface-cool, #f4f6f6) 0%, var(--border-light, #eef0f1) 100%); } .ds-card-body { padding: 1.05rem 1.1rem; } .ds-card-title { margin: 0 0 0.35rem; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; color: var(--text, #141a1f); } .ds-card-text { margin: 0; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 400; line-height: 1.65; color: var(--text-light, #48505a); }"
+    },
+    {
+      "name": "Hero Search",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "The recessed search well in the hero. Cool inset surface, lights emerald on focus.",
+      "html": "<div class=\"ds-search\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"16.5\" y1=\"16.5\" x2=\"21\" y2=\"21\"/></svg><input class=\"ds-search-input\" type=\"text\" placeholder=\"Search datasets and use cases\"></div>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 0.75rem; max-width: 44rem; padding: 0.9rem 1.1rem; background: var(--surface-cool, #f4f6f6); border: 1.5px solid var(--border, #e3e6e8); border-radius: 14px; transition: border-color 200ms ease-out, box-shadow 200ms ease-out; } .ds-search:focus-within { border-color: var(--primary, #0c815a); box-shadow: 0 0 0 3px rgba(13,138,95,0.15); } .ds-search-icon { color: var(--text-faint, #9aa2ac); flex-shrink: 0; } .ds-search-input { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 1.0625rem; color: var(--text, #141a1f); } .ds-search-input::placeholder { color: var(--text-faint, #9aa2ac); }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Pill nav link on the white top bar. Active is a solid emerald pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Catalog</a><a class=\"ds-nav-link\" href=\"#\">Insights</a></nav>",
+      "css": ".ds-nav { display: inline-flex; gap: 0.5rem; } .ds-nav-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1.05rem; border-radius: 999px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 1rem; font-weight: 600; text-decoration: none; color: var(--text-light, #48505a); transition: color 200ms ease-out, background-color 200ms ease-out; } .ds-nav-link:hover { color: var(--primary, #0c815a); background: var(--border-light, #eef0f1); } .ds-nav-link--active { background: var(--primary, #0c815a); color: #fff; }"
+    },
+    {
+      "name": "Filter Segmented Control",
+      "kind": "nav",
+      "refersTo": "filter-segment-active",
+      "description": "Segmented filter. A grey track holding segments; the active one is a solid emerald block.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-item ds-seg-item--active\">All</button><button class=\"ds-seg-item\">Datasets</button><button class=\"ds-seg-item\">Use cases</button></div>",
+      "css": ".ds-seg { display: inline-flex; gap: 0.25rem; padding: 0.25rem; background: #eceff0; border: 1px solid var(--border, #e3e6e8); border-radius: var(--radius-md, 10px); } .ds-seg-item { border: none; background: transparent; padding: 0.4rem 0.9rem; border-radius: var(--radius-sm, 6px); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 1rem; font-weight: 500; color: var(--text-light, #48505a); cursor: pointer; white-space: nowrap; transition: color 200ms ease-out, background-color 200ms ease-out; } .ds-seg-item:hover:not(.ds-seg-item--active) { color: var(--primary, #0c815a); } .ds-seg-item--active { background: var(--primary, #0c815a); color: #fff; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Open Greenhouse",
+    "overview": "This is a bright, cultivated, growing space. A greenhouse is airy and light-filled by design, and every plant inside is credited to the hands that grew it: a near-white cool canvas that reads as daylight, pure-white cards that hold each project like a labelled specimen, and a living emerald reserved for the things that are alive on the page (actions, current selection, the growth of the collection). Optimism here is quiet; nothing glows, nothing shouts. The system serves a task first (get out of the way between search and source) while giving the hero a little more air so the showcase impresses funders without stealing from the practitioner's task. Warmth lives in a single kept ember: the gold that marks the 'Catalyzed by' attribution and the sustainable endpoint of the maturity pipeline.",
+    "keyCharacteristics": [
+      "Cool white-based canvas; pure-white cards float on whisper-grey daylight.",
+      "One living emerald for action and life; used sparingly, never decoratively.",
+      "A single humanist sans (Hanken Grotesk) doing all the work, from display to label.",
+      "Soft, low-opacity shadows; depth by light, not by weight.",
+      "Gold as the one warm accent, earned by a single meaning (attribution / sustained impact)."
+    ],
+    "rules": [
+      { "name": "The One Living Color Rule", "body": "Emerald is the only saturated color allowed to carry meaning, and only for action, selection, state, and the growth of the collection. If emerald is decorating, it is being misused. Target: emerald on roughly 10% or less of any resting screen.", "section": "colors" },
+      { "name": "The Single Ember Rule", "body": "Gold means one thing (attribution / sustained impact) and appears in one or two places. It is never promoted to a second accent, never used for a button, never used for emphasis.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "Hanken Grotesk is the whole typographic system. Do not introduce a second family, a mono for labels, or a display serif. Weight and size carry the hierarchy.", "section": "typography" },
+      { "name": "The No-Eyebrow Rule", "body": "No tiny uppercase letter-spaced kickers stacked above every section. Labels are sentence case. Hierarchy is size and weight, not decoration.", "section": "typography" },
+      { "name": "The Daylight Rule", "body": "If a shadow is dark enough to notice as gray, it is too dark. Depth is a whisper. The one exception is the sliding detail panel, which genuinely floats above everything else.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep emerald (#0c815a) rare and meaningful: action, selection, state, focus, and the growth of the collection. Aim for it on 10% or less of any resting screen.",
+      "Do build structure with hairline borders and value layering (canvas -> white -> emerald), and keep shadows a barely-there whisper.",
+      "Do carry the whole type system on Hanken Grotesk; express hierarchy through weight and size.",
+      "Do credit the makers visibly: provenance, authorship, and the 'Catalyzed by' gold ember are features, not footnotes.",
+      "Do give the hero and stats strip a little more air and confidence than the working rows, so the showcase impresses without stealing from the task.",
+      "Do hold body text to at least 4.5:1 contrast, keep visible emerald focus rings, and preserve reduced-motion and keyboard support."
+    ],
+    "donts": [
+      "Don't build a corporate SaaS pitch: no gradient hero, no big-number hero-metric template, no buy-now landing framing.",
+      "Don't use aid-org stock imagery, beneficiary photos, or savior/charity framing.",
+      "Don't slip into the dense bureaucratic data-portal look: gray government tables, cramped rows, no hierarchy.",
+      "Don't chase the trendy AI aesthetic: no neon-on-black, glowing orbs, or sci-fi spectacle.",
+      "Don't ship the generic generated-page look: over-dense default boxes, stock fonts, and cookie-cutter buttons/widgets/card grids.",
+      "Don't promote gold to a second accent, use a border-left colored stripe, apply gradient text, or use glassmorphism anywhere except the SDG badge over photography.",
+      "Don't warm the canvas. The background is cool whisper-grey by decision; no cream, sand, paper, or beige.",
+      "Don't nest cards, or introduce a second type family or a tracked-out uppercase eyebrow above sections."
+    ]
+  }
+}
