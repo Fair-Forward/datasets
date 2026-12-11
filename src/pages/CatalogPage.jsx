@@ -139,6 +139,9 @@ const CatalogPage = () => {
   // page's own writes are skipped, so a keystroke made meanwhile is never overwritten.
   useEffect(() => {
     if (searchParams.toString() === lastWrittenRef.current) return
+    // An outside change: the page's last own write no longer describes the address, so a later
+    // Back to that same address must be read again.
+    lastWrittenRef.current = null
     cancelPendingSearch()
     const next = getInitialFilters()
     filtersRef.current = next
