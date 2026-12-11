@@ -19,12 +19,12 @@ const MultiSelect = ({ name, label, options, selected, onChange }) => {
   const toggle = (value) =>
     onChange(selected.includes(value) ? selected.filter(v => v !== value) : [...selected, value])
 
-  // A list that would run past the right edge of the window opens leftwards instead.
+  // A list that would run past the right edge of the window opens leftwards instead. Measured from
+  // the trigger, so the answer does not depend on which side the list opened on last time.
   useLayoutEffect(() => {
-    if (!open || !panelRef.current) return
-    setAlignRight(false)
-    const { right } = panelRef.current.getBoundingClientRect()
-    setAlignRight(right > document.documentElement.clientWidth - 8)
+    if (!open || !panelRef.current || !rootRef.current) return
+    const { left } = rootRef.current.getBoundingClientRect()
+    setAlignRight(left + panelRef.current.offsetWidth > document.documentElement.clientWidth - 8)
   }, [open])
 
   useLayoutEffect(() => {

@@ -145,6 +145,16 @@ const CatalogPage = () => {
     }
   }, [writeParams, cancelPendingSearch])
 
+  // A shared link may name a tag, SDG or country the catalog no longer offers (a renamed tag). Such
+  // values are dropped from the filters and the address, so they never show as an active filter.
+  useEffect(() => {
+    if (!catalogData) return
+    const known = withKnownValues(filters, catalogData.filters || {})
+    if (['sdg', 'dataType', 'country'].some(k => known[k].length !== filters[k].length)) {
+      handleFilterChange(known)
+    }
+  }, [catalogData, filters, handleFilterChange])
+
   const loadCatalog = useCallback(() => {
     setLoading(true)
     setError(null)
