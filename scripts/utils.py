@@ -74,6 +74,12 @@ COUNTRY_ISO_MAP = {
 }
 KNOWN_COUNTRIES = set(COUNTRY_ISO_MAP.keys())
 
+# The Sheet's Data Type vocabulary (the type filter and card tags). Geospatial: tied to places on a
+# map. Satellite Imagery / Drone Imagery: the project used pictures from that source; Satellite
+# Imagery always comes together with Geospatial. validate_data.py flags any other value.
+KNOWN_DATA_TYPES = ('Drone Imagery', 'Geospatial', 'Images', 'Meteorological', 'Other',
+                    'Satellite Imagery', 'Tabular', 'Text', 'Voice')
+
 
 def clean_country_list(country_text):
     """Split country text into clean list, handling slash-separated region qualifiers."""
