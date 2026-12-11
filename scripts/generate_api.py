@@ -166,7 +166,7 @@ pilot_plus = [p <span class="c-key">for</span> p <span class="c-key">in</span> d
         <tr><td>countries[]</td><td>name, iso2</td><td class="num">$cov_countries</td><td class="note">ISO 3166-1 alpha-2. Join on iso2, not name.</td></tr>
         <tr><td>regions[]</td><td>string[]</td><td class="num">$cov_regions</td><td class="note">Values with no country code, such as "West Africa".</td></tr>
         <tr><td>sdgs[]</td><td>string[]</td><td class="num">$cov_sdgs</td><td class="note">The closest thing we record to a sector.</td></tr>
-        <tr><td>data_types[]</td><td>string[]</td><td class="num">$cov_data_types</td><td class="note">Such as Voice or Geospatial/Remote Sensing.</td></tr>
+        <tr><td>data_types[]</td><td>string[]</td><td class="num">$cov_data_types</td><td class="note">Such as Voice or Satellite Imagery.</td></tr>
         <tr><td>maturity.tags[]</td><td>string[]</td><td class="num">$cov_maturity</td><td class="note">Cumulative stages, as above.</td></tr>
         <tr><td>links</td><td>label, url</td><td class="num">$cov_links</td><td class="note">Grouped as dataset, usecase, additional, documents.</td></tr>
         <tr><td>canonical_url</td><td>string</td><td class="num">$total_projects</td><td class="note">The project's page here. A good place to link back to.</td></tr>

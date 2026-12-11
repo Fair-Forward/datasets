@@ -171,9 +171,9 @@ DOMAIN_NOUNS = {
 
 # Data type modifiers appended to queries for specificity
 DATA_TYPE_MODIFIERS = {
-    "Geospatial/Remote Sensing": "satellite aerial view",
+    "Satellite Imagery": "satellite aerial view",
+    "Geospatial": "map landscape",
     "Drone Imagery": "drone aerial photography",
-    "Meterological": "weather climate data",
     "Meteorological": "weather climate data",
 }
 
