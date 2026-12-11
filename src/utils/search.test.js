@@ -14,7 +14,13 @@ const fixtures = [
   project('polar-only', { title: 'Ice', description: 'Polar ice records.' }),
   project('civ', { title: 'Cocoa biomass', countries: ["Côte d'Ivoire"] }),
   project('title-hit', { title: 'Mangrove carbon', description: 'Coastal forests.' }),
-  project('desc-hit', { title: 'Coastal data', description: 'Covers a mangrove belt.' })
+  project('desc-hit', { title: 'Coastal data', description: 'Covers a mangrove belt.' }),
+  project('sdg7', { title: 'Grid planning', sdgs: ['SDG 7'] }),
+  project('sdg13', { title: 'Flood records', sdgs: ['SDG 13'] }),
+  project('sdg2-text', { title: 'Seeds', description: 'Supports SDG 2 targets.' }),
+  project('cc4', { title: 'Speech set', license: 'CC-BY 4.0' }),
+  project('cc3', { title: 'Text set', license: 'CC-BY-SA 3.0' }),
+  project('geo', { title: 'Plots', data_types: ['Geospatial'] })
 ]
 const index = buildSearchIndex(fixtures)
 const ids = (q) => [...(searchProjects(index, q) || new Map()).keys()].sort()
@@ -62,6 +68,26 @@ test('accents and punctuation', () => {
   assert.equal(searchProjects(index, '   '), null)
 })
 
+test('an SDG is one word, matched whole', () => {
+  assert.deepEqual(ids('SDG 7'), ['sdg7'])
+  assert.deepEqual(ids('sdg 2'), ['sdg2-text'])
+  assert.deepEqual(ids('SDG 1'), [])
+})
+
+test('a number counts, as a whole word', () => {
+  assert.deepEqual(ids('CC BY 4.0'), ['cc4'])
+})
+
+test('a longer word also matches inside a word', () => {
+  assert.ok(ids('spatial').includes('geo'))
+})
+
+test('the word being typed matches from its first two letters', () => {
+  assert.ok(ids('ma').includes('title-hit'))
+  assert.ok(ids('crop ma').includes('sat'))
+  assert.deepEqual(ids('ma crop'), [])
+})
+
 test('a title match outranks a description match', () => {
   const scores = searchProjects(index, 'mangrove')
   assert.ok(scores.get('title-hit') > scores.get('desc-hit'))
@@ -79,7 +105,7 @@ const substringMatch = (p, query) => {
 test('finds everything the old substring search found', () => {
   const catalog = JSON.parse(readFileSync(new URL('../../public/data/catalog.json', import.meta.url), 'utf8'))
   const realIndex = buildSearchIndex(catalog.projects)
-  for (const q of ['satellite', 'satellite imagery', 'Kenya', 'speech', 'Sentinel', 'CC-BY']) {
+  for (const q of ['satellite', 'satellite imagery', 'Kenya', 'speech', 'Sentinel', 'CC-BY', 'spatial', 'SDG 7']) {
     const found = new Set(searchProjects(realIndex, q).keys())
     for (const p of catalog.projects.filter(p => substringMatch(p, q))) {
       assert.ok(found.has(p.id), `${q}: ${p.id}`)

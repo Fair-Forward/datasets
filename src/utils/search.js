@@ -1,6 +1,6 @@
 // Word search over the catalog: every typed word must appear somewhere in a project, in any order,
-// forgiving word endings, a word typed only in part, and one typo in a word the catalog does not
-// contain. Ranking weighs where each word was found. Pure functions; the page builds the index once.
+// forgiving word endings, a word typed only in part (or found inside a longer word), and one typo in
+// a word the catalog does not contain. Ranking weighs where each word was found. Pure functions; the page builds the index once.
 
 // How much a match counts, by where it was found.
 export const FIELD_WEIGHTS = { title: 10, tags: 8, description: 4, details: 2, other: 1 }
@@ -16,11 +16,17 @@ const FIELDS = {
 // How much a match counts, by how close the word is.
 const EXACT = 1
 const PREFIX = 0.8
+const INFIX = 0.6
 const TYPO = 0.5
 
-const MIN_WORD = 2 // shorter query words ("a", the "c" of "C++") are ignored
+const MIN_WORD = 2 // shorter query words ("a", the "c" of "C++") are ignored; single digits are not
 const MIN_PREFIX = 3
+const MIN_PREFIX_TYPING = 2 // the last word, still being typed: "ma" already finds "mangrove"
+const MIN_INFIX = 6 // "spatial" finds "geospatial"
 const MIN_TYPO = 5
+
+// Numbers and SDGs match only whole: "SDG 1" must not find "SDG 13", nor "4" find "40".
+const exactOnly = (word) => /^\d+$/.test(word) || /^sdg\d+$/.test(word)
 
 export const tokenize = (text) =>
   String(text || '')
@@ -29,6 +35,15 @@ export const tokenize = (text) =>
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter(Boolean)
+    .reduce(joinSdgNumbers, [])
+
+// "SDG 7" is one word ("sdg7"), so it never matches every project that holds a 7.
+function joinSdgNumbers (words, word) {
+  const last = words.length - 1
+  if (/^\d+$/.test(word) && words[last] === 'sdg') words[last] = `sdg${word}`
+  else words.push(word)
+  return words
+}
 
 // One light suffix rule per word, so "satellites" meets "satellite" and "countries" meets "country".
 export const stem = (word) => {
@@ -75,10 +90,14 @@ export const buildSearchIndex = (projects = []) => {
 }
 
 // The best closeness factor with which one field holds a query word, or 0.
-const fieldMatch = (field, word, typoStems) => {
+const fieldMatch = (field, word, typoStems, minPrefix) => {
   if (field.stems.has(word)) return EXACT
-  if (word.length >= MIN_PREFIX) {
+  if (exactOnly(word)) return 0
+  if (word.length >= minPrefix) {
     for (const t of field.tokens) if (t.startsWith(word)) return PREFIX
+  }
+  if (word.length >= MIN_INFIX) {
+    for (const t of field.tokens) if (t.includes(word)) return INFIX
   }
   if (typoStems) {
     for (const s of typoStems) if (field.stems.has(s)) return TYPO
@@ -89,8 +108,8 @@ const fieldMatch = (field, word, typoStems) => {
 // Catalog stems one edit away, only for a long word the catalog holds neither whole nor as a prefix,
 // so a real word ("solar") is never bent into another ("polar").
 const typoCandidates = (index, word) => {
-  if (word.length < MIN_TYPO || index.stems.has(word)) return null
-  for (const t of index.tokens) if (t.startsWith(word)) return null
+  if (word.length < MIN_TYPO || exactOnly(word) || index.stems.has(word)) return null
+  for (const t of index.tokens) if (t.startsWith(word) || (word.length >= MIN_INFIX && t.includes(word))) return null
   const near = [...index.stems].filter(s => oneEditApart(word, s))
   return near.length ? near : null
 }
@@ -98,8 +117,10 @@ const typoCandidates = (index, word) => {
 // Project id -> score for the projects holding every query word, or null when the query has no
 // usable word (then nothing is filtered).
 export const searchProjects = (index, query) => {
-  const words = [...new Set(tokenize(query).filter(w => w.length >= MIN_WORD).map(stem))]
+  const typed = tokenize(query).filter(w => w.length >= MIN_WORD || /^\d$/.test(w)).map(stem)
+  const words = [...new Set(typed)]
   if (words.length === 0) return null
+  const typing = typed[typed.length - 1]
   const typos = new Map(words.map(w => [w, typoCandidates(index, w)]))
   const scores = new Map()
   for (const { id, fields } of index.entries) {
@@ -107,7 +128,7 @@ export const searchProjects = (index, query) => {
     for (const word of words) {
       let best = 0
       for (const [name, field] of Object.entries(fields)) {
-        const factor = fieldMatch(field, word, typos.get(word))
+        const factor = fieldMatch(field, word, typos.get(word), word === typing ? MIN_PREFIX_TYPING : MIN_PREFIX)
         if (factor) best = Math.max(best, FIELD_WEIGHTS[name] * factor)
       }
       if (best === 0) { total = 0; break }
