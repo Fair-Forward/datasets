@@ -118,18 +118,26 @@ const typoCandidates = (index, word) => {
 // Project id -> score for the projects holding every query word, or null when the query has no
 // usable word (then nothing is filtered).
 export const searchProjects = (index, query) => {
-  const typed = tokenize(query).filter(w => w.length >= MIN_WORD || /^\d$/.test(w)).map(stem)
+  const raw = tokenize(query).filter(w => w.length >= MIN_WORD || /^\d$/.test(w))
+  const typed = raw.map(stem)
   const words = [...new Set(typed)]
   if (words.length === 0) return null
   const typing = typed[typed.length - 1]
   const typos = new Map(words.map(w => [w, typoCandidates(index, w)]))
+  // After a single s, -es is usually the word's own e (uses, licenses), which stem keeps, but it can
+  // also be the plural of a word ending in s (biases, gases): that reading is tried as well.
+  const plurals = new Map(raw.filter(w => /[^s]ses$/.test(w) && w.length - 2 >= MIN_PREFIX)
+    .map(w => [stem(w), w.slice(0, -2)]))
   const scores = new Map()
   for (const { id, fields } of index.entries) {
     let total = 0
     for (const word of words) {
       let best = 0
       for (const [name, field] of Object.entries(fields)) {
-        const factor = fieldMatch(field, word, typos.get(word), word === typing ? MIN_PREFIX_TYPING : MIN_PREFIX)
+        const minPrefix = word === typing ? MIN_PREFIX_TYPING : MIN_PREFIX
+        let factor = fieldMatch(field, word, typos.get(word), minPrefix)
+        const plural = plurals.get(word)
+        if (plural) factor = Math.max(factor, fieldMatch(field, plural, null, minPrefix))
         if (factor) best = Math.max(best, FIELD_WEIGHTS[name] * factor)
       }
       if (best === 0) { total = 0; break }

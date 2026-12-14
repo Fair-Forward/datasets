@@ -121,3 +121,10 @@ test('a word ending in -se keeps its e when plural', () => {
     assert.equal(stem(plural), stem(singular), plural)
   }
 })
+
+test('a plural in -ses still finds the singular of a word ending in s', () => {
+  const idx = buildSearchIndex([project('bias', { description: 'Checks for gender bias.' }),
+    project('gas', { description: 'Measures gas flaring.' })])
+  assert.deepEqual([...searchProjects(idx, 'biases').keys()], ['bias'])
+  assert.deepEqual([...searchProjects(idx, 'gases').keys()], ['gas'])
+})

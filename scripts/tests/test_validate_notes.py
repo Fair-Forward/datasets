@@ -111,6 +111,16 @@ class FixedCellTests(unittest.TestCase):
         self.assertIsNone(run({0: {validate_data.COL_LICENSE: 'Same.'}}, [[''], [''], ['', '[Auto-check] Same.']]))
 
 
+class UncheckedLinkTests(unittest.TestCase):
+    def test_a_link_hint_stays_when_the_links_were_not_checked(self):
+        sheet = FakeSheet(['Project ID', 'Dataset Link', 'License'],
+                          [[''], [''], ['', '[Auto-check] Flagged link.', '[Auto-check] Old.']])
+        with mock.patch.object(validate_data, 'get_gsheet_client',
+                               return_value=(None, FakeSpreadsheet(), sheet)), mock.patch('builtins.print'):
+            validate_data.write_notes_to_sheet({}, 'creds.json', links_checked=False)
+        self.assertEqual(sheet.written, {'C3': ''})
+
+
 class ColumnTests(unittest.TestCase):
     def test_a_model_link_hint_reaches_the_sheets_current_model_link_column(self):
         sheet = FakeSheet(['Project ID', 'Access to AI Model /Software / AI System [link]'], [[''], [''], ['']])

@@ -107,19 +107,20 @@ const CatalogPage = () => {
   const handleProjectSelect = useCallback((project) => {
     setSelectedProject(project)
     if (project) {
-      // A search typed a moment ago is not in the address yet: write it with the project.
-      const params = cancelPendingSearch() ? filtersToParams(filtersRef.current) : new URLSearchParams(searchParams)
+      // A search typed a moment ago is not in the address yet: write it with the project. The
+      // address is read live, not from this render: the link flush below may have just written it.
+      const params = cancelPendingSearch() ? filtersToParams(filtersRef.current) : new URLSearchParams(window.location.search)
       params.set('project', project.slug || project.id)
       writeParams(params)
     }
-  }, [searchParams, writeParams, cancelPendingSearch, setSelectedProject])
+  }, [writeParams, cancelPendingSearch, setSelectedProject])
 
   const handleProjectClose = useCallback(() => {
     setSelectedProject(null)
-    const params = cancelPendingSearch() ? filtersToParams(filtersRef.current) : new URLSearchParams(searchParams)
+    const params = cancelPendingSearch() ? filtersToParams(filtersRef.current) : new URLSearchParams(window.location.search)
     params.delete('project')
     writeParams(params)
-  }, [searchParams, writeParams, cancelPendingSearch, setSelectedProject])
+  }, [writeParams, cancelPendingSearch, setSelectedProject])
 
   // Initialize filters from URL params (type, SDG and country may repeat; 'region' or 'country')
   const getInitialFilters = useCallback(() => parseFilters(searchParams), [searchParams])

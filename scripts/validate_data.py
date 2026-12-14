@@ -478,12 +478,14 @@ def _has_paragraph(note, prefix):
     return any(part.lstrip().startswith(prefix) for part in (note or '').split('\n\n'))
 
 
-def write_notes_to_sheet(row_notes, credentials_path):
+def write_notes_to_sheet(row_notes, credentials_path, links_checked=True):
     """Write the quality hints as cell notes in one batch, and take back the hint of every cell whose
     finding is gone. Only the [Auto-check] paragraph changes: people's text, [Keep] lines and
     sheet_corrections.py's [Source check] records stay (sheet_notes.merge_note). Protected cells are
     left out, because the API refuses the whole batch for one of them. Without the protected ranges
-    or the existing notes nothing is written: a blind write could erase what people wrote."""
+    or the existing notes nothing is written: a blind write could erase what people wrote.
+    links_checked is False when the links were not checked (no --check-urls, or the check failed):
+    then a link cell's hint stays, since its finding is unknown rather than gone."""
     import gspread
     _client, spreadsheet, sheet = get_gsheet_client(credentials_path)
     headers = sheet.row_values(1)
@@ -528,10 +530,14 @@ def write_notes_to_sheet(row_notes, credentials_path):
             if col_idx is not None:
                 wanted[(row_idx + 2, col_idx - 1)] = f"{NOTE_PREFIX} {note_text}"
     # A cell that still holds a hint but has no finding any more gets its hint taken back.
+    unchecked = set() if links_checked else {
+        col_indices[name] - 1 for name in (COL_DATASET_LINK, COL_USECASE_LINKS) if name in col_indices}
     for r, row in enumerate(existing_notes_grid):
         if r == 0:
             continue  # the header
         for c, note in enumerate(row):
+            if c in unchecked:
+                continue
             if (r, c) not in wanted and _has_paragraph(note, NOTE_PREFIX):
                 wanted[(r, c)] = ''
 
@@ -567,9 +573,11 @@ if __name__ == "__main__":
 
     projects, issues = validate_catalog(args.input)
 
+    urls_checked = False
     if args.check_urls:
         try:
             issues['broken_urls'] = validate_urls(projects)
+            urls_checked = True
         except Exception as e:
             print(f"  Warning: URL validation failed ({e}), skipping")
             issues['broken_urls'] = []
@@ -588,7 +596,8 @@ if __name__ == "__main__":
         print("Writing quality notes to Google Sheet...")
         try:
             # Also with no findings: the hints of fixed cells are taken back.
-            write_notes_to_sheet(build_row_notes(args.excel, issues.get('broken_urls')), args.credentials)
+            write_notes_to_sheet(build_row_notes(args.excel, issues.get('broken_urls')), args.credentials,
+                                 links_checked=urls_checked)
         except Exception as e:
             print(f"  Warning: Could not write notes to Google Sheet: {e}")
             import traceback
