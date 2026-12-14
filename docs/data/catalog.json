@@ -25,8 +25,7 @@
       ],
       "data_types": [
         "Images",
-        "Tabular",
-        "Geospatial/Remote Sensing"
+        "Tabular"
       ],
       "countries": [
         "Angola",
@@ -5271,7 +5270,6 @@
     "data_types": [
       "Drone Imagery",
       "Geospatial",
-      "Geospatial/Remote Sensing",
       "Images",
       "Meteorological",
       "Other",

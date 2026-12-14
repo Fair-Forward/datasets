@@ -1,5 +1,5 @@
 # Data Quality Report
-Generated: 2026-12-14 10:16
+Generated: 2026-12-14 13:08
 
 ## Summary
 - **89** projects evaluated
@@ -8,7 +8,7 @@ Generated: 2026-12-14 10:16
 - **2** license values need review
 - **0** organization fields contain email addresses
 - **3** unrecognized country names
-- **25** flagged URLs (see details below)
+- **24** flagged URLs (see details below)
 
 ## Projects Needing Attention (score < 50)
 
@@ -43,28 +43,27 @@ All flagged links are still shown on the website. No links are removed automatic
 | URL | Status | Used By |
 |---|---|---|
 | https://data.cod.forest-atlas.org/ | ConnectionError | Forest carbon sequestration in the Congo |
-| https://play.google.com/store/apps/details?id=org.core23lab.hdf&pcampaignid=web_share&pli=1 | 404 | Using local-language AI advise women in  |
-| https://www.gbif.org/ | 403 | African Trees for Climate Resilience: A  |
 | https://data.cmr.forest-atlas.org/ | ConnectionError | Forest carbon sequestration in the Congo |
-| https://igf2025.sched.com/event/24FLE/ws-#323-new-data-governance-models-for-african-nlp-ecosystems | 403 | Our language, our data: Co-creating equi |
-| https://audiopedia.app.box.com/s/4wtqy4idpnilf3b3abisuuu2vdi0oi1q | 404 | Empowering Women across India with audio |
+| https://www.gbif.org/ | 403 | African Trees for Climate Resilience: A  |
 | https://www.audiopedia.foundation/bharat | 403 | Empowering Women across India with audio |
-| https://faktaiklim.prosa.ai/ | ConnectionError | Combatting Climate Disinformation in Ind |
+| https://audiopedia.app.box.com/s/4wtqy4idpnilf3b3abisuuu2vdi0oi1q | 404 | Empowering Women across India with audio |
+| https://play.google.com/store/apps/details?id=org.core23lab.hdf&pcampaignid=web_share&pli=1 | 404 | Using local-language AI advise women in  |
 | https://dl.acm.org/doi/10.1145/3394486.3403363 | 403 | Open source AI Pest Control for smallhol |
+| https://faktaiklim.prosa.ai/ | ConnectionError | Combatting Climate Disinformation in Ind |
+| https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5087469 | 403 | Landslide and flood disaster hotspot mon |
 | https://www.kaggle.com/datasets/mapbiomasecuador/lulc-training-data-for-ecuador-ml/data | 404 | Monitoring the impact of palm oil monocu |
-| https://www.kaggle.com/datasets/responsibleailab/crop-disease-ghana/code | 404 | Supporting food security and climate cha |
-| https://www.kaggle.com/datasets/responsibleailab/agrivoltaic-dataset-ghana | 404 | Explore the Agrivoltaic Dataset: Dive in |
+| https://huggingface.co/immverse-ai/voice-tech-for-all-challenge-v2 | 401 | Voice Tech for All: Building Inclusive S |
 | https://www.kaggle.com/datasets/responsibleailab/crop-disease-ghana | 404 | Supporting food security and climate cha |
 | https://www.kaggle.com/datasets/responsibleailab/accent-classification-dataset-ghana | 404 | Discover Ghanaian Voices: A Dataset for  |
-| https://huggingface.co/immverse-ai/voice-tech-for-all-challenge-v2 | 401 | Voice Tech for All: Building Inclusive S |
-| https://huggingface.co/spaces/GIZ/audit_assistant/tree/main | 401 | AI as a helping hand to understand audit |
+| https://www.kaggle.com/datasets/responsibleailab/crop-disease-ghana/code | 404 | Supporting food security and climate cha |
+| https://www.kaggle.com/datasets/responsibleailab/agrivoltaic-dataset-ghana | 404 | Explore the Agrivoltaic Dataset: Dive in |
 | https://moodle.com/news/moodlemoot-global-day-3/ | 403 | Better language translation for more tra |
-| https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5087469 | 403 | Landslide and flood disaster hotspot mon |
 | https://aiopeneducation.pubpub.org/pub/7npwm2su/release/5?readingCollection=06969c6d | 403 | Better language translation for more tra |
-| https://colabs.commonroom.info/login/?next=%2F | ConnectionError | Empowering coastal inhabitants in Indone |
+| https://huggingface.co/spaces/GIZ/audit_assistant/tree/main | 401 | AI as a helping hand to understand audit |
 | https://github.com/Marconi-Lab/Irradiation_Portal | 404 | Estimating Solar Irradiance for Improved |
-| https://dataexplorer.ts.adex.org.in/dataset/583e8f01-160e-4f51-bde5-31dc7f2a5887 | 404 | Predicting Crop Health using open-source |
 | https://digitalgreen.org/wp-content/uploads/2024/10/GIZ-FF_DG_Learning-Report.pdf | 403 | Data-driven decision-making for farmers  |
+| https://igf2025.sched.com/event/24FLE/ws-#323-new-data-governance-models-for-african-nlp-ecosystems | 403 | Our language, our data: Co-creating equi |
+| https://dataexplorer.ts.adex.org.in/dataset/583e8f01-160e-4f51-bde5-31dc7f2a5887 | 404 | Predicting Crop Health using open-source |
 | https://www.wadhwaniai.org/programs/pest-management/pest-management-ai-solution/ | 404 | Open source AI Pest Control for smallhol |
 | https://dev.platform.farmer.chat/login | ConnectTimeout | Providing farmers in Kenya and Bihar, In |
 
