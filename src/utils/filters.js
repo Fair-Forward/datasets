@@ -3,7 +3,8 @@
 import { IMAGERY_TYPES } from './dataTypes.js'
 
 export const EMPTY_FILTERS = Object.freeze({
-  search: '', view: 'all', sdg: [], dataType: [], country: [], maturity: '', status: ''
+  search: '', view: 'all', sdg: Object.freeze([]), dataType: Object.freeze([]), country: Object.freeze([]),
+  maturity: '', status: ''
 })
 
 const unique = (values) => [...new Set(values.filter(Boolean))]

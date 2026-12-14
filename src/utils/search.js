@@ -31,7 +31,7 @@ const exactOnly = (word) => /^\d+$/.test(word) || /^sdg\d+$/.test(word)
 export const tokenize = (text) =>
   String(text || '')
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter(Boolean)
@@ -49,7 +49,8 @@ function joinSdgNumbers (words, word) {
 export const stem = (word) => {
   if (word.length > 4 && word.endsWith('ies')) return word.slice(0, -3) + 'y'
   if (word.endsWith('sses')) return word.slice(0, -2)
-  if (/(s|x|z|ch|sh)es$/.test(word)) return word.slice(0, -2)
+  // -es only after x, z, ch, sh: after a single s the e is the word's own (uses, licenses)
+  if (/(x|z|ch|sh)es$/.test(word)) return word.slice(0, -2)
   if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1)
   if (word.length > 5 && word.endsWith('ing')) return word.slice(0, -3)
   if (word.length > 4 && word.endsWith('ed')) return word.slice(0, -2)
@@ -117,18 +118,26 @@ const typoCandidates = (index, word) => {
 // Project id -> score for the projects holding every query word, or null when the query has no
 // usable word (then nothing is filtered).
 export const searchProjects = (index, query) => {
-  const typed = tokenize(query).filter(w => w.length >= MIN_WORD || /^\d$/.test(w)).map(stem)
+  const raw = tokenize(query).filter(w => w.length >= MIN_WORD || /^\d$/.test(w))
+  const typed = raw.map(stem)
   const words = [...new Set(typed)]
   if (words.length === 0) return null
   const typing = typed[typed.length - 1]
   const typos = new Map(words.map(w => [w, typoCandidates(index, w)]))
+  // After a single s, -es is usually the word's own e (uses, licenses), which stem keeps, but it can
+  // also be the plural of a word ending in s (biases, gases): that reading is tried as well.
+  const plurals = new Map(raw.filter(w => /[^s]ses$/.test(w) && w.length - 2 >= MIN_PREFIX)
+    .map(w => [stem(w), w.slice(0, -2)]))
   const scores = new Map()
   for (const { id, fields } of index.entries) {
     let total = 0
     for (const word of words) {
       let best = 0
       for (const [name, field] of Object.entries(fields)) {
-        const factor = fieldMatch(field, word, typos.get(word), word === typing ? MIN_PREFIX_TYPING : MIN_PREFIX)
+        const minPrefix = word === typing ? MIN_PREFIX_TYPING : MIN_PREFIX
+        let factor = fieldMatch(field, word, typos.get(word), minPrefix)
+        const plural = plurals.get(word)
+        if (plural) factor = Math.max(factor, fieldMatch(field, plural, null, minPrefix))
         if (factor) best = Math.max(best, FIELD_WEIGHTS[name] * factor)
       }
       if (best === 0) { total = 0; break }

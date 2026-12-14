@@ -112,3 +112,19 @@ test('finds everything the old substring search found', () => {
     }
   }
 })
+
+test('a word ending in -se keeps its e when plural', () => {
+  for (const [plural, singular] of [['uses', 'use'], ['licenses', 'license'], ['diseases', 'disease'], ['purposes', 'purpose']]) {
+    assert.equal(stem(plural), stem(singular), plural)
+  }
+  for (const [plural, singular] of [['classes', 'class'], ['boxes', 'box'], ['matches', 'match'], ['wishes', 'wish']]) {
+    assert.equal(stem(plural), stem(singular), plural)
+  }
+})
+
+test('a plural in -ses still finds the singular of a word ending in s', () => {
+  const idx = buildSearchIndex([project('bias', { description: 'Checks for gender bias.' }),
+    project('gas', { description: 'Measures gas flaring.' })])
+  assert.deepEqual([...searchProjects(idx, 'biases').keys()], ['bias'])
+  assert.deepEqual([...searchProjects(idx, 'gases').keys()], ['gas'])
+})
