@@ -39,6 +39,7 @@ from gspread.utils import rowcol_to_a1
 
 from generate_catalog_data import KNOWN_LICENSE_VALUES, normalize_license
 from sheet_notes import is_pinned, merge_note
+from sheet_protection import is_protected, read_protected
 from text_parsing import license_label, spdx_for
 from utils import DEFAULT_CREDENTIALS_PATH, extract_http_links
 
@@ -258,17 +259,6 @@ def _cell(grid, r, c):
     return ''
 
 
-def _protected(r, c, ranges):
-    """ranges: (r0, r1, c0, c1) or (r0, r1, c0, c1, exceptions), where exceptions are the
-    unprotected ranges inside a protected one, in the same shape as the bounds."""
-    def inside(bounds):
-        r0, r1, c0, c1 = bounds
-        return all((start is None or value >= start) and (end is None or value < end)
-                   for value, start, end in ((r, r0, r1), (c, c0, c1)))
-    return any(inside(entry[:4]) and not any(inside(e) for e in (entry[4] if len(entry) > 4 else ()))
-               for entry in ranges)
-
-
 def _natural(pid):
     digits = re.search(r'\d+', pid)
     return (int(digits.group()) if digits else -1, pid)
@@ -286,7 +276,7 @@ class _Sheet:
 
     def blocked(self, r, c):
         """Why this cell must not be written, or None."""
-        if _protected(r, c, self.protected):
+        if is_protected(r, c, self.protected):
             return 'protected in the Sheet'
         # The FORMULA rendering returns numbers as numbers, not text.
         if str(_cell(self.formulas, r, c)).startswith('='):
@@ -482,17 +472,7 @@ def _open_sheet(credentials):
     grid = worksheet.get_all_values()
     formulas = worksheet.get_all_values(value_render_option='FORMULA')
     notes = worksheet.get_notes(default_empty_value='')
-    def bounds(rng):
-        return (rng.get('startRowIndex'), rng.get('endRowIndex'),
-                rng.get('startColumnIndex'), rng.get('endColumnIndex'))
-
-    named = {n.get('namedRangeId'): n.get('range') or {} for n in spreadsheet.list_named_ranges()}
-    protected = []
-    for item in spreadsheet.list_protected_ranges(worksheet.id):
-        # A range protected by name has no 'range' of its own; an unknown name stays the whole sheet.
-        rng = item.get('range') or named.get(item.get('namedRangeId')) or {}
-        exceptions = tuple(bounds(u) for u in item.get('unprotectedRanges') or [])
-        protected.append(bounds(rng) + (exceptions,))
+    protected = read_protected(spreadsheet, worksheet)
     return worksheet, grid, notes, formulas, protected
 
 

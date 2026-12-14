@@ -7,6 +7,7 @@ from utils import (KNOWN_COUNTRIES, KNOWN_DATA_TYPES, DEFAULT_CREDENTIALS_PATH, 
                    project_rows)
 from generate_catalog_data import KNOWN_LICENSE_VALUES
 from sheet_notes import merge_note
+from sheet_protection import is_protected, read_protected
 
 parser = argparse.ArgumentParser(description='Validate catalog data and generate quality report.')
 parser.add_argument('--input', type=str, default="public/data/catalog.json", help='Path to catalog JSON')
@@ -65,6 +66,7 @@ COLUMN_ALIASES = {
     COL_USECASE_LINKS: [
         "Model/Use-Case Links", "Use Case Link", "Model Link", "Model/Use Case URL",
         "Access to AI Model, Software, AI Application [link]",
+        "Access to AI Model /Software / AI System [link]",
     ],
     COL_DATA_TYPE: ["Data Type", "Type", "Type of Data"],
 }
@@ -469,10 +471,21 @@ def build_row_notes(excel_path, broken_urls=None):
     return row_notes
 
 
+NOTE_PREFIX = '[Auto-check]'
+
+
+def _has_paragraph(note, prefix):
+    return any(part.lstrip().startswith(prefix) for part in (note or '').split('\n\n'))
+
+
 def write_notes_to_sheet(row_notes, credentials_path):
-    """Write quality feedback as cell notes to the Google Sheet using batch API."""
+    """Write the quality hints as cell notes in one batch, and take back the hint of every cell whose
+    finding is gone. Only the [Auto-check] paragraph changes: people's text, [Keep] lines and
+    sheet_corrections.py's [Source check] records stay (sheet_notes.merge_note). Protected cells are
+    left out, because the API refuses the whole batch for one of them. Without the protected ranges
+    or the existing notes nothing is written: a blind write could erase what people wrote."""
     import gspread
-    _client, _spreadsheet, sheet = get_gsheet_client(credentials_path)
+    _client, spreadsheet, sheet = get_gsheet_client(credentials_path)
     headers = sheet.row_values(1)
 
     # Build a lookup from actual sheet header -> 1-based column index
@@ -493,54 +506,59 @@ def write_notes_to_sheet(row_notes, credentials_path):
         if canonical not in col_indices:
             print(f"  WARNING: Could not find sheet column for '{canonical}'")
 
-    # First, batch-clear any previous auto-check notes so we start clean.
-    # Then batch-write all new notes in one API call.
-    # This avoids per-cell get_note + update_note (which hits rate limits).
-
-    note_prefix = "[Auto-check] "
-
-    # Read all existing notes in one call (returns list-of-lists)
-    existing_notes_grid = []
     try:
-        existing_notes_grid = sheet.get_notes(default_empty_value='')
-    except Exception:
-        pass  # If get_notes fails, proceed without checking existing
+        protected = read_protected(spreadsheet, sheet)
+        existing_notes_grid = sheet.get_notes(default_empty_value='')  # one call, list of rows
+    except Exception as e:
+        print(f"  Could not read the Sheet's protected ranges or notes ({e}); no notes written.")
+        return
 
-    def get_existing_note(sheet_row, col_idx):
-        """Look up an existing note from the grid (1-based row/col)."""
-        r = sheet_row - 1  # convert to 0-based
-        c = col_idx - 1
+    def existing(r, c):
+        """The note at zero-based row r, column c."""
         if r < len(existing_notes_grid) and c < len(existing_notes_grid[r]):
             return existing_notes_grid[r][c]
         return ''
 
-    # Build batch notes dict: {cell_A1_notation: note_text}
-    batch_notes = {}
+    # The hint each cell should carry, by zero-based (row, column). Excel row idx is Sheet row
+    # idx + 3, one-based: the header and the first explanation row are not in the Excel.
+    wanted = {}
     for row_idx, notes in row_notes.items():
-        sheet_row = row_idx + 3  # +1 for 1-indexing, +1 for header, +1 for explanation row
         for col_name, note_text in notes.items():
             col_idx = col_indices.get(col_name)
-            if col_idx is None:
-                continue
-            cell = gspread.utils.rowcol_to_a1(sheet_row, col_idx)
-            # Replace only the previous auto-check paragraph: a person's note, a [Keep] pin and
-            # sheet_corrections.py's [Source check] record stay.
-            batch_notes[cell] = merge_note(get_existing_note(sheet_row, col_idx), note_prefix.strip(),
-                                           note_prefix + note_text)
+            if col_idx is not None:
+                wanted[(row_idx + 2, col_idx - 1)] = f"{NOTE_PREFIX} {note_text}"
+    # A cell that still holds a hint but has no finding any more gets its hint taken back.
+    for r, row in enumerate(existing_notes_grid):
+        if r == 0:
+            continue  # the header
+        for c, note in enumerate(row):
+            if (r, c) not in wanted and _has_paragraph(note, NOTE_PREFIX):
+                wanted[(r, c)] = ''
 
+    batch_notes, skipped, cleared = {}, [], 0
+    for (r, c), paragraph in sorted(wanted.items()):
+        cell = gspread.utils.rowcol_to_a1(r + 1, c + 1)
+        if is_protected(r, c, protected):
+            skipped.append(cell)
+            continue
+        new = merge_note(existing(r, c), NOTE_PREFIX, paragraph)
+        if new != existing(r, c):
+            batch_notes[cell] = new
+            cleared += not paragraph
+
+    if skipped:
+        print(f"  Left out {len(skipped)} protected cell(s): {', '.join(skipped)}")
     if not batch_notes:
         print("  No notes to write.")
         return
 
-    # Write all notes in one batch API call
     try:
         sheet.update_notes(batch_notes)
-        print(f"  Wrote {len(batch_notes)} quality notes to Google Sheet (batch)")
+        print(f"  Updated {len(batch_notes)} note(s) in the Google Sheet ({cleared} hint(s) taken back)")
     except Exception as e:
         print(f"  Error writing batch notes: {e}")
         import traceback
         traceback.print_exc()
-
 
 if __name__ == "__main__":
     if not os.path.exists(args.input):
@@ -569,11 +587,8 @@ if __name__ == "__main__":
 
         print("Writing quality notes to Google Sheet...")
         try:
-            row_notes = build_row_notes(args.excel, issues.get('broken_urls'))
-            if row_notes:
-                write_notes_to_sheet(row_notes, args.credentials)
-            else:
-                print("  No quality issues found to write back.")
+            # Also with no findings: the hints of fixed cells are taken back.
+            write_notes_to_sheet(build_row_notes(args.excel, issues.get('broken_urls')), args.credentials)
         except Exception as e:
             print(f"  Warning: Could not write notes to Google Sheet: {e}")
             import traceback
