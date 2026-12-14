@@ -58,7 +58,13 @@ const CatalogPage = () => {
   const [catalogData, setCatalogData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [selectedProject, setSelectedProject] = useState(null)
+  const [selectedProject, setSelectedProjectState] = useState(null)
+  // The open project, readable from callbacks in the same tick it changes (state is not yet).
+  const selectedProjectRef = useRef(null)
+  const setSelectedProject = useCallback((project) => {
+    selectedProjectRef.current = project
+    setSelectedProjectState(project)
+  }, [])
   const resultsCountRef = useRef(null)
   const searchTimerRef = useRef(null)
   const lastWrittenRef = useRef(null)
@@ -69,6 +75,15 @@ const CatalogPage = () => {
     lastWrittenRef.current = params.toString()
     setSearchParams(params, { replace: true })
   }, [setSearchParams])
+
+  // The address for a set of filters, keeping the open project's, so a filter change (or dropping a
+  // stale value from a shared link) never takes the project out of the address while it is open.
+  const filterParams = useCallback((f) => {
+    const params = filtersToParams(f)
+    const open = selectedProjectRef.current
+    if (open) params.set('project', open.slug || open.id)
+    return params
+  }, [])
 
   // Cancels a search address still waiting for typing to pause; true when one was waiting.
   const cancelPendingSearch = useCallback(() => {
@@ -97,14 +112,14 @@ const CatalogPage = () => {
       params.set('project', project.slug || project.id)
       writeParams(params)
     }
-  }, [searchParams, writeParams, cancelPendingSearch])
+  }, [searchParams, writeParams, cancelPendingSearch, setSelectedProject])
 
   const handleProjectClose = useCallback(() => {
     setSelectedProject(null)
     const params = cancelPendingSearch() ? filtersToParams(filtersRef.current) : new URLSearchParams(searchParams)
     params.delete('project')
     writeParams(params)
-  }, [searchParams, writeParams, cancelPendingSearch])
+  }, [searchParams, writeParams, cancelPendingSearch, setSelectedProject])
 
   // Initialize filters from URL params (type, SDG and country may repeat; 'region' or 'country')
   const getInitialFilters = useCallback(() => parseFilters(searchParams), [searchParams])
@@ -138,12 +153,12 @@ const CatalogPage = () => {
     if (onlySearchChanged) {
       searchTimerRef.current = setTimeout(() => {
         searchTimerRef.current = null
-        writeParams(filtersToParams(filtersRef.current))
+        writeParams(filterParams(filtersRef.current))
       }, SEARCH_URL_DELAY_MS)
     } else {
-      writeParams(filtersToParams(newFilters))
+      writeParams(filterParams(newFilters))
     }
-  }, [writeParams, cancelPendingSearch])
+  }, [writeParams, cancelPendingSearch, filterParams])
 
   // A shared link may name a tag, SDG or country the catalog no longer offers (a renamed tag). Such
   // values are dropped from the filters and the address, so they never show as an active filter.
