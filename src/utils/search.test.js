@@ -112,3 +112,12 @@ test('finds everything the old substring search found', () => {
     }
   }
 })
+
+test('a word ending in -se keeps its e when plural', () => {
+  for (const [plural, singular] of [['uses', 'use'], ['licenses', 'license'], ['diseases', 'disease'], ['purposes', 'purpose']]) {
+    assert.equal(stem(plural), stem(singular), plural)
+  }
+  for (const [plural, singular] of [['classes', 'class'], ['boxes', 'box'], ['matches', 'match'], ['wishes', 'wish']]) {
+    assert.equal(stem(plural), stem(singular), plural)
+  }
+})

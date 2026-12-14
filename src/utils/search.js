@@ -31,7 +31,7 @@ const exactOnly = (word) => /^\d+$/.test(word) || /^sdg\d+$/.test(word)
 export const tokenize = (text) =>
   String(text || '')
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter(Boolean)
@@ -49,7 +49,8 @@ function joinSdgNumbers (words, word) {
 export const stem = (word) => {
   if (word.length > 4 && word.endsWith('ies')) return word.slice(0, -3) + 'y'
   if (word.endsWith('sses')) return word.slice(0, -2)
-  if (/(s|x|z|ch|sh)es$/.test(word)) return word.slice(0, -2)
+  // -es only after x, z, ch, sh: after a single s the e is the word's own (uses, licenses)
+  if (/(x|z|ch|sh)es$/.test(word)) return word.slice(0, -2)
   if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1)
   if (word.length > 5 && word.endsWith('ing')) return word.slice(0, -3)
   if (word.length > 4 && word.endsWith('ed')) return word.slice(0, -2)

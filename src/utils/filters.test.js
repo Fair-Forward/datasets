@@ -52,3 +52,7 @@ test('nests imagery under Geospatial', () => {
     { value: 'Images', depth: 0 }, { value: 'Voice', depth: 0 }])
   assert.deepEqual(typeOptions(['Drone Imagery', 'Text']), [{ value: 'Drone Imagery', depth: 0 }, { value: 'Text', depth: 0 }])
 })
+
+test('the empty filters cannot be changed in place', () => {
+  for (const key of ['sdg', 'dataType', 'country']) assert.ok(Object.isFrozen(EMPTY_FILTERS[key]), key)
+})

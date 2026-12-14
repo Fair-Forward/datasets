@@ -142,6 +142,19 @@ const CatalogPage = () => {
 
   useEffect(() => () => clearTimeout(searchTimerRef.current), [])
 
+  // A link followed while a search still waits for typing to pause (the header's Insights link)
+  // would leave this page before the search reached its address, and Back would return without it.
+  // The capture phase runs before the router's own click handler moves to the next page.
+  useEffect(() => {
+    const flushOnLink = (event) => {
+      if (searchTimerRef.current && event.target.closest?.('a[href]') && cancelPendingSearch()) {
+        writeParams(filterParams(filtersRef.current))
+      }
+    }
+    document.addEventListener('click', flushOnLink, true)
+    return () => document.removeEventListener('click', flushOnLink, true)
+  }, [cancelPendingSearch, writeParams, filterParams])
+
   // Filters apply at once; the address follows at once, or after a pause while typing a search.
   const handleFilterChange = useCallback((newFilters) => {
     const previous = filtersRef.current

@@ -52,6 +52,7 @@ const MultiSelect = ({ name, label, options, selected, onChange }) => {
         type="button"
         ref={triggerRef}
         className={`filter-chip multi-select-trigger${selected.length ? ' has-value' : ''}`}
+        aria-label={`${label}: ${summary}`}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen(o => !o)}
