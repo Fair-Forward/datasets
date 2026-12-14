@@ -8,7 +8,7 @@
     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "note": "Covers the catalogue metadata in this file: you may republish these records freely, with or without attribution. It does NOT cover the linked assets. Each record's `license` field describes the terms of the asset itself, which Fair Forward does not own; a null value means no license has been recorded, not that the asset is unlicensed or free to reuse."
   },
-  "version": "6e139dc57e93f1bc",
+  "version": "f39a7fb5b475d4f8",
   "count": 38,
   "vocabularies": {
     "sdgs": [
@@ -29,7 +29,6 @@
     "data_types": [
       "Drone Imagery",
       "Geospatial",
-      "Geospatial/Remote Sensing",
       "Images",
       "Meteorological",
       "Other",
