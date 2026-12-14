@@ -631,6 +631,95 @@ header {
     color: var(--ink);
 }
 
+/* Multi-choice filters (type, sdg, country): a trigger squared like the selects above, opening a
+   floating list of checkboxes. The list floats, so it takes the popover shadow (DESIGN.md, Elevation). */
+.multi-select {
+    position: relative;
+}
+
+.multi-select-trigger {
+    overflow: hidden;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.multi-select-trigger.has-value {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.multi-select-panel {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    z-index: 1;
+    min-width: 100%;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 2rem));
+    max-height: min(24rem, 60vh);
+    overflow-y: auto;
+    padding: 0.4rem 0;
+    border: 1px solid var(--hairline-strong);
+    background: var(--paper);
+    box-shadow: var(--shadow-lg);
+}
+
+.multi-select-panel.align-right {
+    left: auto;
+    right: 0;
+}
+
+.multi-select-panel fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.multi-select-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem;
+    color: var(--ink-2);
+    font-size: var(--text-md);
+    cursor: pointer;
+}
+
+.multi-select-option:hover {
+    background: var(--paper-2);
+    color: var(--ink);
+}
+
+.multi-select-option.nested {
+    padding-left: 2.4rem;
+}
+
+/* Square boxes, ticked in the spot colour: a ticked box is the current selection. */
+.multi-select-option input {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border: 1px solid var(--ink-3);
+    border-radius: 0;
+    background: var(--paper) no-repeat center / 0.7rem auto;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.multi-select-option input:checked {
+    border-color: var(--spot);
+    background-color: var(--spot);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.multi-select-option input:focus-visible {
+    outline: 2px solid var(--spot);
+    outline-offset: 2px;
+}
+
 .more-filters-btn,
 .clear-filters-btn {
     display: inline-flex;

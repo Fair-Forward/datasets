@@ -3,7 +3,8 @@ import os
 import re
 import argparse
 from datetime import datetime
-from utils import KNOWN_COUNTRIES, DEFAULT_CREDENTIALS_PATH, get_gsheet_client, check_urls, project_rows
+from utils import (KNOWN_COUNTRIES, KNOWN_DATA_TYPES, DEFAULT_CREDENTIALS_PATH, get_gsheet_client, check_urls,
+                   project_rows)
 from generate_catalog_data import KNOWN_LICENSE_VALUES
 from sheet_notes import merge_note
 
@@ -27,6 +28,7 @@ COL_HOW_TO_USE = 'Deep Dive - How can you concretely work with this and build on
 COL_MODEL_CHARS = 'Model/Use-Case - Key Characteristics'
 COL_DATASET_LINK = 'Dataset Link'
 COL_USECASE_LINKS = 'Model/Use-Case Links'
+COL_DATA_TYPE = 'Data Type'
 
 # Aliases for each canonical column name (matching CANONICAL_COLUMN_MAP in build_and_sync.py).
 # The Google Sheet may use any of these as the actual header.
@@ -64,6 +66,7 @@ COLUMN_ALIASES = {
         "Model/Use-Case Links", "Use Case Link", "Model Link", "Model/Use Case URL",
         "Access to AI Model, Software, AI Application [link]",
     ],
+    COL_DATA_TYPE: ["Data Type", "Type", "Type of Data"],
 }
 
 
@@ -338,6 +341,24 @@ def write_report(projects, issues, output_path):
     print(f"Quality report written to {output_path}")
 
 
+def data_type_note(cell):
+    """Quality note for a Data Type cell, or None when every value is in KNOWN_DATA_TYPES.
+
+    Splits on commas and semicolons, as generate_catalog_data.py does.
+    """
+    if not isinstance(cell, str) or not cell.strip():
+        return None
+    values = [v.strip() for v in re.split(r'[,;]', cell) if v.strip()]
+    parts = []
+    unknown = [v for v in values if v not in KNOWN_DATA_TYPES]
+    if unknown:
+        parts.append("Unrecognized data type(s): " + ", ".join(repr(v) for v in unknown) + ".\n"
+                     "Valid entries: " + ", ".join(KNOWN_DATA_TYPES))
+    if 'Satellite Imagery' in values and 'Geospatial' not in values:
+        parts.append("Satellite Imagery is always tied to places on a map: add Geospatial to this cell.")
+    return "\n".join(parts) or None
+
+
 def build_row_notes(excel_path, broken_urls=None):
     """Read Excel and build per-row quality notes keyed by Excel row index.
 
@@ -436,6 +457,11 @@ def build_row_notes(excel_path, broken_urls=None):
                         + "\n".join(bad)
                         + "\n(Automated checks can produce false positives from bot detection.)"
                     )
+
+        # Data type vocabulary check
+        type_note = data_type_note(row.get(COL_DATA_TYPE, ''))
+        if type_note:
+            notes[COL_DATA_TYPE] = type_note
 
         if notes:
             row_notes[idx] = notes

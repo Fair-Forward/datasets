@@ -3,6 +3,7 @@ import { parseFirstSdg } from '../utils/sdgColors'
 import { licenseLabel, firstUrl } from '../utils/parsing'
 import { completenessFromScore, depthLabel } from '../utils/depth'
 import { hasHealthSignal, availabilityLabel, contextLabel } from '../utils/health'
+import { cardTypeLabel } from '../utils/dataTypes'
 import RisoPrint from './RisoPrint'
 
 const ProjectCard = ({ project, onClick, onFilterSDG, eager = false }) => {
@@ -51,9 +52,7 @@ const ProjectCard = ({ project, onClick, onFilterSDG, eager = false }) => {
   const licenseUrl = licenseValue ? firstUrl(licenseValue) : null
   const licenseText = licenseValue ? licenseLabel(licenseValue) : ''
 
-  const typeLabel = data_types.length > 0
-    ? (data_types.length > 1 ? `${data_types[0]} +${data_types.length - 1}` : data_types[0])
-    : null
+  const typeLabel = cardTypeLabel(data_types)
 
   const primarySdg = parseFirstSdg(sdgs)
 

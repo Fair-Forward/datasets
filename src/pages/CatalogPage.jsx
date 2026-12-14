@@ -8,11 +8,17 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { withBasePath } from '../utils/basePath'
 import { rankScore } from '../utils/ranking'
+import { buildSearchIndex, searchProjects } from '../utils/search'
+import { EMPTY_FILTERS, filtersToParams, matchesFacets, parseFilters, withKnownValues } from '../utils/filters'
 import { matchesStatus, entryStatusValues, STATUS_OPTIONS } from '../utils/health'
 
 // The first row of prints can sit in the first screen, so they load straight away;
 // the rest wait until they near the viewport.
 const EAGER_PRINTS = 4
+
+// Results follow every keystroke, but the address is written once typing pauses, so a search is
+// recorded once rather than as "s", "sa", "sat", ... (the analytics counts every address change).
+const SEARCH_URL_DELAY_MS = 1000
 
 const count = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`
 
@@ -52,8 +58,40 @@ const CatalogPage = () => {
   const [catalogData, setCatalogData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [selectedProject, setSelectedProject] = useState(null)
+  const [selectedProject, setSelectedProjectState] = useState(null)
+  // The open project, readable from callbacks in the same tick it changes (state is not yet).
+  const selectedProjectRef = useRef(null)
+  const setSelectedProject = useCallback((project) => {
+    selectedProjectRef.current = project
+    setSelectedProjectState(project)
+  }, [])
   const resultsCountRef = useRef(null)
+  const searchTimerRef = useRef(null)
+  const lastWrittenRef = useRef(null)
+
+  // Every address change the page makes itself goes through here, so the effect that reads
+  // filters back from the address can tell those apart from back/forward navigation.
+  const writeParams = useCallback((params) => {
+    lastWrittenRef.current = params.toString()
+    setSearchParams(params, { replace: true })
+  }, [setSearchParams])
+
+  // The address for a set of filters, keeping the open project's, so a filter change (or dropping a
+  // stale value from a shared link) never takes the project out of the address while it is open.
+  const filterParams = useCallback((f) => {
+    const params = filtersToParams(f)
+    const open = selectedProjectRef.current
+    if (open) params.set('project', open.slug || open.id)
+    return params
+  }, [])
+
+  // Cancels a search address still waiting for typing to pause; true when one was waiting.
+  const cancelPendingSearch = useCallback(() => {
+    if (!searchTimerRef.current) return false
+    clearTimeout(searchTimerRef.current)
+    searchTimerRef.current = null
+    return true
+  }, [])
 
   // The hero's Search button: filtering is already live, so submitting takes the
   // reader to the results and hands focus to the count, which then announces them.
@@ -69,57 +107,68 @@ const CatalogPage = () => {
   const handleProjectSelect = useCallback((project) => {
     setSelectedProject(project)
     if (project) {
-      const params = new URLSearchParams(searchParams)
+      // A search typed a moment ago is not in the address yet: write it with the project.
+      const params = cancelPendingSearch() ? filtersToParams(filtersRef.current) : new URLSearchParams(searchParams)
       params.set('project', project.slug || project.id)
-      setSearchParams(params, { replace: true })
+      writeParams(params)
     }
-  }, [searchParams, setSearchParams])
+  }, [searchParams, writeParams, cancelPendingSearch, setSelectedProject])
 
   const handleProjectClose = useCallback(() => {
     setSelectedProject(null)
-    const params = new URLSearchParams(searchParams)
+    const params = cancelPendingSearch() ? filtersToParams(filtersRef.current) : new URLSearchParams(searchParams)
     params.delete('project')
-    setSearchParams(params, { replace: true })
-  }, [searchParams, setSearchParams])
+    writeParams(params)
+  }, [searchParams, writeParams, cancelPendingSearch, setSelectedProject])
 
-  // Initialize filters from URL params
-  const getInitialFilters = useCallback(() => {
-    return {
-      search: searchParams.get('search') || '',
-      view: searchParams.get('view') || 'all',
-      sdg: searchParams.get('sdg') || '',
-      dataType: searchParams.get('dataType') || '',
-      // Support both 'country' and 'region' params
-      country: searchParams.get('country') || searchParams.get('region') || '',
-      maturity: searchParams.get('maturity') || '',
-      status: searchParams.get('status') || ''
-    }
-  }, [searchParams])
+  // Initialize filters from URL params (type, SDG and country may repeat; 'region' or 'country')
+  const getInitialFilters = useCallback(() => parseFilters(searchParams), [searchParams])
 
   const [filters, setFilters] = useState(getInitialFilters)
+  const filtersRef = useRef(filters)
 
-  // Update filters when URL changes (e.g., from back/forward navigation)
+  // Update filters when the address changes from outside (back/forward, a followed link); the
+  // page's own writes are skipped, so a keystroke made meanwhile is never overwritten.
   useEffect(() => {
-    setFilters(getInitialFilters())
-  }, [searchParams, getInitialFilters])
+    if (searchParams.toString() === lastWrittenRef.current) return
+    // An outside change: the page's last own write no longer describes the address, so a later
+    // Back to that same address must be read again.
+    lastWrittenRef.current = null
+    cancelPendingSearch()
+    const next = getInitialFilters()
+    filtersRef.current = next
+    setFilters(next)
+  }, [searchParams, getInitialFilters, cancelPendingSearch])
 
-  // Update URL when filters change
+  useEffect(() => () => clearTimeout(searchTimerRef.current), [])
+
+  // Filters apply at once; the address follows at once, or after a pause while typing a search.
   const handleFilterChange = useCallback((newFilters) => {
+    const previous = filtersRef.current
+    filtersRef.current = newFilters
     setFilters(newFilters)
-    
-    // Build new search params
-    const params = new URLSearchParams()
-    if (newFilters.search) params.set('search', newFilters.search)
-    if (newFilters.view && newFilters.view !== 'all') params.set('view', newFilters.view)
-    if (newFilters.sdg) params.set('sdg', newFilters.sdg)
-    if (newFilters.dataType) params.set('dataType', newFilters.dataType)
-    if (newFilters.country) params.set('region', newFilters.country)
-    if (newFilters.maturity) params.set('maturity', newFilters.maturity)
-    if (newFilters.status) params.set('status', newFilters.status)
+    cancelPendingSearch()
+    const onlySearchChanged = newFilters.search !== previous.search &&
+      Object.keys(newFilters).every(k => k === 'search' || newFilters[k] === previous[k])
+    if (onlySearchChanged) {
+      searchTimerRef.current = setTimeout(() => {
+        searchTimerRef.current = null
+        writeParams(filterParams(filtersRef.current))
+      }, SEARCH_URL_DELAY_MS)
+    } else {
+      writeParams(filterParams(newFilters))
+    }
+  }, [writeParams, cancelPendingSearch, filterParams])
 
-    // Update URL without triggering navigation
-    setSearchParams(params, { replace: true })
-  }, [setSearchParams])
+  // A shared link may name a tag, SDG or country the catalog no longer offers (a renamed tag). Such
+  // values are dropped from the filters and the address, so they never show as an active filter.
+  useEffect(() => {
+    if (!catalogData) return
+    const known = withKnownValues(filters, catalogData.filters || {})
+    if (['sdg', 'dataType', 'country'].some(k => known[k].length !== filters[k].length)) {
+      handleFilterChange(known)
+    }
+  }, [catalogData, filters, handleFilterChange])
 
   const loadCatalog = useCallback(() => {
     setLoading(true)
@@ -176,7 +225,7 @@ const CatalogPage = () => {
               // Entered via ?project= -- rewrite to the canonical slug as before.
               const params = new URLSearchParams(searchParams)
               params.set('project', canonicalSlug)
-              setSearchParams(params, { replace: true })
+              writeParams(params)
             }
           }
         }
@@ -200,59 +249,33 @@ const CatalogPage = () => {
     return STATUS_OPTIONS.filter(o => present.has(o.value))
   }, [catalogData])
 
+  // Built once per catalog; searching it is then a lookup per keystroke.
+  const searchIndex = useMemo(
+    () => buildSearchIndex(catalogData?.projects || []),
+    [catalogData]
+  )
+
+  // Project id -> match score, or null when there is no search to apply.
+  const searchScores = useMemo(
+    () => (filters.search ? searchProjects(searchIndex, filters.search) : null),
+    [searchIndex, filters.search]
+  )
+
   // Filter projects
   const filteredProjects = useMemo(() => {
     if (!catalogData?.projects) return []
 
     let projects = catalogData.projects
 
-    // Search filter — searches across all meaningful text fields
-    if (filters.search) {
-      const searchLower = filters.search.toLowerCase()
-      projects = projects.filter(p => {
-        const textFields = [
-          p.title,
-          p.description,
-          p.organizations,
-          p.contact,
-          p.authors,
-          p.data_characteristics,
-          p.model_characteristics,
-          p.how_to_use,
-          p.license,
-          p.access_note_markdown
-        ]
-        // Check plain text fields
-        if (textFields.some(f => f && f.toLowerCase().includes(searchLower))) return true
-        // Check array fields
-        if (p.countries.some(c => c.toLowerCase().includes(searchLower))) return true
-        if (p.sdgs.some(s => s.toLowerCase().includes(searchLower))) return true
-        if (p.data_types.some(d => d.toLowerCase().includes(searchLower))) return true
-        return false
-      })
+    // Search: every word typed, in any order, across the project's text fields.
+    if (searchScores) {
+      projects = projects.filter(p => searchScores.has(p.id))
     }
 
-    // SDG filter
-    if (filters.sdg) {
-      projects = projects.filter(p => p.sdgs.includes(filters.sdg))
-    }
-
-    // Data type filter
-    if (filters.dataType) {
-      projects = projects.filter(p => p.data_types.includes(filters.dataType))
-    }
-
-    // Country filter
-    if (filters.country) {
-      projects = projects.filter(p => p.countries.includes(filters.country))
-    }
-
-    // Maturity filter
-    if (filters.maturity) {
-      projects = projects.filter(p =>
-        p.maturity_tags && p.maturity_tags.includes(filters.maturity)
-      )
-    }
+    // Type, SDG and country (any chosen value within each, all filters in use) and maturity.
+    // Values the catalog no longer offers (an old shared link) are ignored rather than matching nothing.
+    const facets = withKnownValues(filters, catalogData.filters || {})
+    projects = projects.filter(p => matchesFacets(p, facets))
 
     // Status filter (availability + activity). Only applied when the value is actually available,
     // so a stale/bookmarked ?status= with no health data loaded does not silently empty the catalog.
@@ -275,10 +298,12 @@ const CatalogPage = () => {
       }
     }
 
-    // Sort by combined rank: documentation depth, boosted by recent activity and link availability.
+    // Best match first while searching; otherwise (and between equal matches) the combined rank:
+    // documentation depth, boosted by recent activity and link availability.
     // Copy first so we never sort catalogData.projects (state) in place.
-    return [...projects].sort((a, b) => rankScore(b) - rankScore(a))
-  }, [catalogData, filters, availableStatuses])
+    return [...projects].sort((a, b) =>
+      (searchScores ? searchScores.get(b.id) - searchScores.get(a.id) : 0) || rankScore(b) - rankScore(a))
+  }, [catalogData, filters, availableStatuses, searchScores])
 
   // Calculate dynamic stats based on filtered results
   const dynamicStats = useMemo(() => {
@@ -310,7 +335,7 @@ const CatalogPage = () => {
   }, [filteredProjects, catalogData])
 
   const clearAllFilters = useCallback(() => {
-    handleFilterChange({ search: '', view: 'all', sdg: '', dataType: '', country: '', maturity: '', status: '' })
+    handleFilterChange(EMPTY_FILTERS)
   }, [handleFilterChange])
 
   // Handle escape key to close panel
@@ -402,7 +427,7 @@ const CatalogPage = () => {
                     {' · '}
                   </>
                 )}
-                sorted by documentation depth and recent activity
+                {searchScores ? 'sorted by best match' : 'sorted by documentation depth and recent activity'}
               </p>
             )}
           </div>
@@ -419,7 +444,7 @@ const CatalogPage = () => {
               key={project.id || idx}
               project={project}
               onClick={handleProjectSelect}
-              onFilterSDG={(sdg) => handleFilterChange({ ...filters, sdg })}
+              onFilterSDG={(sdg) => handleFilterChange({ ...filters, sdg: [sdg] })}
               eager={idx < EAGER_PRINTS}
             />
           ))}

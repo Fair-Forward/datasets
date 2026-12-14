@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import MultiSelect from './MultiSelect'
+import { EMPTY_FILTERS, typeOptions } from '../utils/filters'
 
 const MATURITY_LABELS = {
   dataset: 'Datasets+',
@@ -17,30 +19,31 @@ const DEFAULT_VIEWS = [
 const FilterBar = ({ filters, onFilterChange, availableFilters }) => {
   const { sdgs = [], data_types = [], countries = [], maturity_stages = [], statuses = [] } = availableFilters || {}
 
-  // Type / Maturity / Status are secondary; keep them tucked away so the primary
-  // decision point stays small. Open by default only when one is already applied
-  // (e.g. arriving via a shared URL) so the active filter is never hidden.
-  const advancedActiveCount = [filters.dataType, filters.maturity, filters.status].filter(Boolean).length
+  // Maturity / Status are secondary; keep them tucked away so the primary decision point
+  // stays small. Open by default only when one is already applied (e.g. arriving via a
+  // shared URL) so the active filter is never hidden.
+  const advancedActiveCount = [filters.maturity, filters.status].filter(Boolean).length
   const [showMore, setShowMore] = useState(() => advancedActiveCount > 0)
 
   const setFilter = (patch) => onFilterChange({ ...filters, ...patch })
 
-  const clearFilters = () => {
-    onFilterChange({ search: '', view: 'all', sdg: '', dataType: '', country: '', maturity: '', status: '' })
-  }
+  const clearFilters = () => onFilterChange(EMPTY_FILTERS)
 
   const activeView = filters.view || 'all'
   const statusLabel = (value) => statuses.find(s => s.value === value)?.label || value
 
-  const hasActiveFilters = filters.search || filters.sdg || filters.dataType || filters.country ||
-    filters.maturity || filters.status || (filters.view && filters.view !== 'all')
+  const hasActiveFilters = filters.search || filters.sdg.length > 0 || filters.dataType.length > 0 ||
+    filters.country.length > 0 || filters.maturity || filters.status || (filters.view && filters.view !== 'all')
 
   // Applied filters, surfaced as removable chips so what's active is recognizable
   // rather than something the user has to re-open each dropdown to recall.
-  const activeChips = []
-  if (filters.sdg) activeChips.push({ key: 'sdg', label: /^sdg/i.test(filters.sdg) ? filters.sdg : `SDG: ${filters.sdg}`, clear: () => setFilter({ sdg: '' }) })
-  if (filters.country) activeChips.push({ key: 'country', label: `Country: ${filters.country}`, clear: () => setFilter({ country: '' }) })
-  if (filters.dataType) activeChips.push({ key: 'dataType', label: `Type: ${filters.dataType}`, clear: () => setFilter({ dataType: '' }) })
+  // One chip per chosen value; removing a chip removes only that value.
+  const without = (key, value) => () => setFilter({ [key]: filters[key].filter(v => v !== value) })
+  const activeChips = [
+    ...filters.dataType.map(v => ({ key: `dataType:${v}`, label: `Type: ${v}`, clear: without('dataType', v) })),
+    ...filters.sdg.map(v => ({ key: `sdg:${v}`, label: /^sdg/i.test(v) ? v : `SDG: ${v}`, clear: without('sdg', v) })),
+    ...filters.country.map(v => ({ key: `country:${v}`, label: `Country: ${v}`, clear: without('country', v) }))
+  ]
   if (filters.maturity) activeChips.push({ key: 'maturity', label: `Maturity: ${MATURITY_LABELS[filters.maturity] || filters.maturity}`, clear: () => setFilter({ maturity: '' }) })
   if (filters.status) activeChips.push({ key: 'status', label: `Status: ${statusLabel(filters.status)}`, clear: () => setFilter({ status: '' }) })
 
@@ -62,29 +65,29 @@ const FilterBar = ({ filters, onFilterChange, availableFilters }) => {
         </div>
 
         <div className="filter-chips">
-          <select
-            className="filter-chip"
-            value={filters.sdg || ''}
-            onChange={(e) => setFilter({ sdg: e.target.value })}
-            aria-label="Filter by SDG"
-          >
-            <option value="">sdg: any</option>
-            {sdgs.map(sdg => (
-              <option key={sdg} value={sdg}>{sdg}</option>
-            ))}
-          </select>
+          <MultiSelect
+            name="type"
+            label="Filter by data type"
+            options={typeOptions(data_types)}
+            selected={filters.dataType}
+            onChange={(dataType) => setFilter({ dataType })}
+          />
 
-          <select
-            className="filter-chip"
-            value={filters.country || ''}
-            onChange={(e) => setFilter({ country: e.target.value })}
-            aria-label="Filter by country"
-          >
-            <option value="">country: any</option>
-            {countries.map(country => (
-              <option key={country} value={country}>{country}</option>
-            ))}
-          </select>
+          <MultiSelect
+            name="sdg"
+            label="Filter by SDG"
+            options={sdgs.map(value => ({ value }))}
+            selected={filters.sdg}
+            onChange={(sdg) => setFilter({ sdg })}
+          />
+
+          <MultiSelect
+            name="country"
+            label="Filter by country"
+            options={countries.map(value => ({ value }))}
+            selected={filters.country}
+            onChange={(country) => setFilter({ country })}
+          />
 
           <button
             type="button"
@@ -109,18 +112,6 @@ const FilterBar = ({ filters, onFilterChange, availableFilters }) => {
       {showMore && (
         <div className="filters-drawer" id="filters-drawer">
           <div className="filters-drawer-inner">
-            <select
-              className="filter-chip"
-              value={filters.dataType || ''}
-              onChange={(e) => setFilter({ dataType: e.target.value })}
-              aria-label="Filter by data type"
-            >
-              <option value="">type: any</option>
-              {data_types.map(dt => (
-                <option key={dt} value={dt}>{dt}</option>
-              ))}
-            </select>
-
             <select
               className="filter-chip"
               value={filters.maturity || ''}
