@@ -8,7 +8,7 @@
     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "note": "Covers the catalogue metadata in this file: you may republish these records freely, with or without attribution. It does NOT cover the linked assets. Each record's `license` field describes the terms of the asset itself, which Fair Forward does not own; a null value means no license has been recorded, not that the asset is unlicensed or free to reuse."
   },
-  "version": "f9da418a2377b479",
+  "version": "6e139dc57e93f1bc",
   "count": 38,
   "vocabularies": {
     "sdgs": [
@@ -28,10 +28,12 @@
     ],
     "data_types": [
       "Drone Imagery",
+      "Geospatial",
       "Geospatial/Remote Sensing",
       "Images",
-      "Meterological",
+      "Meteorological",
       "Other",
+      "Satellite Imagery",
       "Tabular",
       "Text",
       "Voice"
@@ -271,7 +273,7 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Geospatial",
         "Other"
       ],
       "maturity": {
@@ -596,9 +598,9 @@
         "SDG 5"
       ],
       "data_types": [
-        "Meterological",
-        "Text",
-        "Geospatial/Remote Sensing"
+        "Geospatial",
+        "Meteorological",
+        "Text"
       ],
       "maturity": {
         "stage": "Dataset  > Model > Pilot > Use-Case >  Use-Case with Business Model",
@@ -817,7 +819,7 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Geospatial"
       ],
       "maturity": {
         "stage": "Dataset  > Model > Pilot > Use-Case",
@@ -1498,7 +1500,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "maturity": {
         "stage": "Dataset > Model > Pilot",
@@ -1611,7 +1614,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "maturity": {
         "stage": "Dataset  > Model > Pilot > Use-Case",
@@ -1825,7 +1829,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "maturity": {
         "stage": "Dataset  > Model > Pilot > Use-Case",
@@ -2013,7 +2018,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "maturity": {
         "stage": "Dataset > Model > Pilot",
@@ -2208,7 +2214,7 @@
         "SDG 14"
       ],
       "data_types": [
-        "Meterological"
+        "Meteorological"
       ],
       "maturity": {
         "stage": "Dataset > Model > Pilot",
@@ -2305,7 +2311,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images",
         "Text"
       ],
@@ -2672,7 +2679,7 @@
       ],
       "data_types": [
         "Images",
-        "Meterological"
+        "Meteorological"
       ],
       "maturity": {
         "stage": "Dataset  > Model > Pilot > Use-Case",
@@ -2860,7 +2867,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "maturity": {
         "stage": "Dataset  > Model > Pilot > Use-Case >  Use-Case with Business Model",
@@ -3078,6 +3086,8 @@
         "SDG 13"
       ],
       "data_types": [
+        "Satellite Imagery",
+        "Geospatial",
         "Tabular"
       ],
       "maturity": {
@@ -3272,7 +3282,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Tabular"
       ],
       "maturity": {
@@ -3364,9 +3375,10 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Tabular",
-        "Meterological"
+        "Meteorological"
       ],
       "maturity": {
         "stage": "Dataset  > Model > Pilot > Use-Case",
@@ -3534,7 +3546,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images"
       ],
       "maturity": {

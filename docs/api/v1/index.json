@@ -1,6 +1,6 @@
 {
   "api_version": "1.0",
-  "version": "f9da418a2377b479",
+  "version": "6e139dc57e93f1bc",
   "name": "Fair Forward Data Catalog API",
   "description": "Open datasets, models and AI use cases for international development, built by local partners.",
   "source": "https://fair-forward.github.io/datasets/",
@@ -49,10 +49,12 @@
     ],
     "data_types": [
       "Drone Imagery",
+      "Geospatial",
       "Geospatial/Remote Sensing",
       "Images",
-      "Meterological",
+      "Meteorological",
       "Other",
+      "Satellite Imagery",
       "Tabular",
       "Text",
       "Voice"
