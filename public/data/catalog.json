@@ -80,6 +80,7 @@
       ],
       "data_types": [
         "Drone Imagery",
+        "Geospatial",
         "Tabular",
         "Other"
       ],
@@ -132,7 +133,8 @@
         "SDG 7"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Benin",
@@ -231,7 +233,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Colombia"
@@ -279,7 +282,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Colombia"
@@ -327,6 +331,8 @@
         "SDG 15"
       ],
       "data_types": [
+        "Satellite Imagery",
+        "Geospatial",
         "Images"
       ],
       "countries": [
@@ -386,7 +392,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Cote d'Ivoire"
@@ -492,7 +499,9 @@
         "SDG 11"
       ],
       "data_types": [
-        "Meterological"
+        "Satellite Imagery",
+        "Geospatial",
+        "Meteorological"
       ],
       "countries": [
         "Ecuador"
@@ -540,7 +549,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Ecuador"
@@ -595,7 +605,7 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Geospatial",
         "Other"
       ],
       "countries": [
@@ -877,7 +887,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Ghana"
@@ -983,8 +994,9 @@
         "SDG 15"
       ],
       "data_types": [
-        "Tabular",
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial",
+        "Tabular"
       ],
       "countries": [
         "Ghana"
@@ -1041,6 +1053,7 @@
         "SDG 13"
       ],
       "data_types": [
+        "Drone Imagery",
         "Images"
       ],
       "countries": [
@@ -1160,9 +1173,9 @@
         "SDG 5"
       ],
       "data_types": [
-        "Meterological",
-        "Text",
-        "Geospatial/Remote Sensing"
+        "Geospatial",
+        "Meteorological",
+        "Text"
       ],
       "countries": [
         "Kenya"
@@ -1306,7 +1319,7 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Geospatial"
       ],
       "countries": [
         "India"
@@ -1691,7 +1704,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "India"
@@ -1799,7 +1813,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "India"
@@ -1850,7 +1865,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "India"
@@ -1982,7 +1998,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "India"
@@ -2098,7 +2115,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Indonesia"
@@ -2221,7 +2239,7 @@
         "SDG 14"
       ],
       "data_types": [
-        "Meterological"
+        "Meteorological"
       ],
       "countries": [
         "Indonesia"
@@ -2276,8 +2294,9 @@
         "SDG 15"
       ],
       "data_types": [
+        "Satellite Imagery",
         "Drone Imagery",
-        "Geospatial/Remote Sensing"
+        "Geospatial"
       ],
       "countries": [
         "Indonesia"
@@ -2335,7 +2354,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images",
         "Text"
       ],
@@ -2608,7 +2628,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Drone Imagery",
+        "Geospatial",
         "Images"
       ],
       "countries": [
@@ -2673,7 +2694,7 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Geospatial"
       ],
       "countries": [
         "Kenya"
@@ -2992,7 +3013,9 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Drone Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Madagascar"
@@ -3149,7 +3172,7 @@
       ],
       "data_types": [
         "Images",
-        "Meterological"
+        "Meteorological"
       ],
       "countries": [
         "Rwanda"
@@ -3377,7 +3400,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Rwanda"
@@ -3559,8 +3583,9 @@
         "SDG 11"
       ],
       "data_types": [
+        "Satellite Imagery",
         "Drone Imagery",
-        "Geospatial/Remote Sensing"
+        "Geospatial"
       ],
       "countries": [
         "South Africa"
@@ -3613,7 +3638,8 @@
         "SDG 11"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Drone Imagery",
+        "Geospatial",
         "Images"
       ],
       "countries": [
@@ -3666,7 +3692,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images",
         "Tabular"
       ],
@@ -3721,7 +3748,8 @@
         "SDG 11"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images"
       ],
       "countries": [
@@ -3775,9 +3803,9 @@
         "SDG 11"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
-        "Images",
-        "Drone Imagery"
+        "Drone Imagery",
+        "Geospatial",
+        "Images"
       ],
       "countries": [
         "South Africa"
@@ -3831,9 +3859,9 @@
         "SDG 12"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
-        "Images",
-        "Drone Imagery"
+        "Drone Imagery",
+        "Geospatial",
+        "Images"
       ],
       "countries": [
         "South Africa"
@@ -3887,9 +3915,10 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
-        "Images",
-        "Drone Imagery"
+        "Satellite Imagery",
+        "Drone Imagery",
+        "Geospatial",
+        "Images"
       ],
       "countries": [
         "South Africa"
@@ -3943,9 +3972,10 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
-        "Images",
-        "Drone Imagery"
+        "Satellite Imagery",
+        "Drone Imagery",
+        "Geospatial",
+        "Images"
       ],
       "countries": [
         "South Africa"
@@ -3999,7 +4029,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Drone Imagery",
+        "Geospatial",
         "Images",
         "Tabular"
       ],
@@ -4054,7 +4085,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images",
         "Tabular"
       ],
@@ -4108,7 +4140,8 @@
         "SDG 2"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images",
         "Tabular"
       ],
@@ -4223,6 +4256,8 @@
         "SDG 13"
       ],
       "data_types": [
+        "Satellite Imagery",
+        "Geospatial",
         "Tabular"
       ],
       "countries": [
@@ -4452,7 +4487,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Tabular"
       ],
       "countries": [
@@ -4512,9 +4548,10 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Tabular",
-        "Meterological"
+        "Meteorological"
       ],
       "countries": [
         "Uganda"
@@ -4614,7 +4651,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Satellite Imagery",
+        "Geospatial",
         "Images"
       ],
       "countries": [
@@ -4715,7 +4753,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Satellite Imagery",
+        "Geospatial"
       ],
       "countries": [
         "Senegal"
@@ -5231,10 +5270,12 @@
     ],
     "data_types": [
       "Drone Imagery",
+      "Geospatial",
       "Geospatial/Remote Sensing",
       "Images",
-      "Meterological",
+      "Meteorological",
       "Other",
+      "Satellite Imagery",
       "Tabular",
       "Text",
       "Voice"

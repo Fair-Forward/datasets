@@ -47,10 +47,13 @@
         "SDG 16"
       ],
       "data_types": [
+        "Drone Imagery",
+        "Geospatial",
         "Geospatial/Remote Sensing",
         "Images",
-        "Meterological",
+        "Meteorological",
         "Other",
+        "Satellite Imagery",
         "Tabular",
         "Text",
         "Voice"
@@ -82,9 +85,11 @@
         "SDG 15"
       ],
       "data_types": [
+        "Geospatial",
         "Geospatial/Remote Sensing",
         "Images",
         "Other",
+        "Satellite Imagery",
         "Tabular",
         "Text"
       ]
@@ -103,8 +108,10 @@
       ],
       "data_types": [
         "Drone Imagery",
+        "Geospatial",
         "Geospatial/Remote Sensing",
         "Images",
+        "Satellite Imagery",
         "Tabular",
         "Text",
         "Voice"
@@ -151,8 +158,9 @@
       ],
       "data_types": [
         "Drone Imagery",
-        "Geospatial/Remote Sensing",
+        "Geospatial",
         "Other",
+        "Satellite Imagery",
         "Tabular"
       ]
     },
@@ -170,8 +178,9 @@
       ],
       "data_types": [
         "Drone Imagery",
-        "Geospatial/Remote Sensing",
+        "Geospatial",
         "Images",
+        "Satellite Imagery",
         "Tabular",
         "Voice"
       ]
@@ -184,7 +193,8 @@
         "SDG 7"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Geospatial",
+        "Satellite Imagery"
       ]
     },
     "TG": {
@@ -195,7 +205,8 @@
         "SDG 7"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Geospatial",
+        "Satellite Imagery"
       ]
     },
     "CM": {
@@ -215,7 +226,8 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Geospatial",
+        "Satellite Imagery"
       ]
     },
     "CI": {
@@ -227,8 +239,9 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
-        "Images"
+        "Geospatial",
+        "Images",
+        "Satellite Imagery"
       ]
     },
     "EC": {
@@ -242,9 +255,10 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
-        "Meterological",
-        "Other"
+        "Geospatial",
+        "Meteorological",
+        "Other",
+        "Satellite Imagery"
       ]
     },
     "UG": {
@@ -259,9 +273,11 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Drone Imagery",
+        "Geospatial",
         "Images",
-        "Meterological",
+        "Meteorological",
+        "Satellite Imagery",
         "Tabular",
         "Text",
         "Voice"
@@ -279,9 +295,10 @@
         "SDG 15"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Geospatial",
         "Images",
         "Other",
+        "Satellite Imagery",
         "Tabular",
         "Text",
         "Voice"
@@ -322,8 +339,9 @@
       ],
       "data_types": [
         "Drone Imagery",
-        "Geospatial/Remote Sensing",
-        "Meterological",
+        "Geospatial",
+        "Meteorological",
+        "Satellite Imagery",
         "Text"
       ]
     },
@@ -342,9 +360,10 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing",
+        "Geospatial",
         "Images",
-        "Meterological",
+        "Meteorological",
+        "Satellite Imagery",
         "Text",
         "Voice"
       ]
@@ -357,7 +376,9 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Drone Imagery",
+        "Geospatial",
+        "Satellite Imagery"
       ]
     },
     "PK": {
@@ -380,7 +401,8 @@
         "SDG 13"
       ],
       "data_types": [
-        "Geospatial/Remote Sensing"
+        "Geospatial",
+        "Satellite Imagery"
       ]
     }
   },
