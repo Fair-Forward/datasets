@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15",
+  "generated_at": "2026-12-21",
   "method": {
     "page": "https://fair-forward.github.io/datasets/chaoss/",
     "window_days": 365,
@@ -12,7 +12,7 @@
   "entries": {
     "ui_0": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -30,7 +30,7 @@
     },
     "ui_1": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -48,7 +48,7 @@
     },
     "ui_2": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 60,
       "link_count": 2,
@@ -66,7 +66,7 @@
     },
     "ui_3": {
       "availability": "unavailable",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 2,
@@ -87,7 +87,7 @@
     },
     "ui_4": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": 16,
       "link_count": 1,
@@ -103,10 +103,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -207,7 +207,7 @@
     },
     "ui_5": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -225,9 +225,9 @@
     },
     "ui_6": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
-      "activity_score": 20,
+      "activity_score": 19,
       "link_count": 1,
       "broken_links": [],
       "hosts": {
@@ -241,10 +241,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -270,8 +270,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 92,
-            "downloads_all_time": 1037,
+            "downloads_30d": 77,
+            "downloads_all_time": 1052,
             "likes": 4
           }
         },
@@ -313,8 +313,8 @@
             "last_change_at": "2024-06-28",
             "created_at": "2024-06-10",
             "likes": 4,
-            "downloads_30d": 92,
-            "downloads_all_time": 1037,
+            "downloads_30d": 77,
+            "downloads_all_time": 1052,
             "license": [
               {
                 "status": "detected",
@@ -337,7 +337,7 @@
     },
     "ui_7": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -355,7 +355,7 @@
     },
     "ui_8": {
       "availability": "unavailable",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -375,9 +375,9 @@
     },
     "ui_9": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
-      "activity_score": 33,
+      "activity_score": 32,
       "link_count": 1,
       "broken_links": [],
       "hosts": {
@@ -391,10 +391,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -420,8 +420,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 9,
-            "downloads_all_time": 127,
+            "downloads_30d": 8,
+            "downloads_all_time": 128,
             "likes": 0
           }
         },
@@ -463,8 +463,8 @@
             "last_change_at": "2025-09-15",
             "created_at": "2025-09-15",
             "likes": 0,
-            "downloads_30d": 9,
-            "downloads_all_time": 127,
+            "downloads_30d": 8,
+            "downloads_all_time": 128,
             "license": [
               {
                 "status": "none",
@@ -488,7 +488,7 @@
     },
     "ui_10": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -506,7 +506,7 @@
     },
     "ui_11": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 3,
@@ -524,9 +524,9 @@
     },
     "ui_12": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 70,
+      "activity_score": 69,
       "link_count": 2,
       "broken_links": [],
       "hosts": {
@@ -540,10 +540,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -569,8 +569,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 142,
-            "downloads_all_time": 2881,
+            "downloads_30d": 145,
+            "downloads_all_time": 2922,
             "likes": 6
           }
         },
@@ -618,8 +618,8 @@
             "last_change_at": "2026-07-30",
             "created_at": "2023-05-17",
             "likes": 3,
-            "downloads_30d": 121,
-            "downloads_all_time": 2396,
+            "downloads_30d": 123,
+            "downloads_all_time": 2428,
             "license": [
               {
                 "status": "detected",
@@ -648,8 +648,8 @@
             "last_change_at": "2026-07-31",
             "created_at": "2023-05-17",
             "likes": 3,
-            "downloads_30d": 21,
-            "downloads_all_time": 485,
+            "downloads_30d": 22,
+            "downloads_all_time": 494,
             "license": [
               {
                 "status": "detected",
@@ -672,7 +672,7 @@
     },
     "ui_13": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 2,
@@ -690,7 +690,7 @@
     },
     "ui_14": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
       "activity_score": 60,
       "link_count": 1,
@@ -706,10 +706,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -810,7 +810,7 @@
     },
     "ui_15": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -828,7 +828,7 @@
     },
     "ui_16": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 60,
       "link_count": 1,
@@ -844,10 +844,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -871,8 +871,8 @@
         },
         "reuse": {
           "zenodo": {
-            "downloads": 612,
-            "views": 3031
+            "downloads": 625,
+            "views": 3091
           }
         },
         "license": {
@@ -917,8 +917,8 @@
             "versions_total": 1,
             "versions_in_window": 0,
             "last_change_at": "2025-07-29",
-            "downloads_all_time": 612,
-            "views_all_time": 3031,
+            "downloads_all_time": 625,
+            "views_all_time": 3091,
             "license": [
               {
                 "status": "detected",
@@ -936,7 +936,7 @@
     },
     "ui_17": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -954,7 +954,7 @@
     },
     "ui_18": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 60,
       "link_count": 4,
@@ -971,10 +971,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -998,8 +998,8 @@
         },
         "reuse": {
           "zenodo": {
-            "downloads": 524,
-            "views": 836
+            "downloads": 533,
+            "views": 850
           }
         },
         "license": {
@@ -1044,8 +1044,8 @@
             "versions_total": 1,
             "versions_in_window": 0,
             "last_change_at": "2025-07-23",
-            "downloads_all_time": 524,
-            "views_all_time": 836,
+            "downloads_all_time": 533,
+            "views_all_time": 850,
             "license": [
               {
                 "status": "detected",
@@ -1063,7 +1063,7 @@
     },
     "ui_19": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
       "activity_score": 27,
       "link_count": 1,
@@ -1079,10 +1079,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -1108,8 +1108,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 468,
-            "downloads_all_time": 4206,
+            "downloads_30d": 457,
+            "downloads_all_time": 4326,
             "likes": 18
           }
         },
@@ -1151,8 +1151,8 @@
             "last_change_at": "2023-08-11",
             "created_at": "2023-08-02",
             "likes": 18,
-            "downloads_30d": 468,
-            "downloads_all_time": 4206,
+            "downloads_30d": 457,
+            "downloads_all_time": 4326,
             "license": [
               {
                 "status": "detected",
@@ -1175,7 +1175,7 @@
     },
     "ui_20": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -1193,9 +1193,9 @@
     },
     "ui_21": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
-      "activity_score": 26,
+      "activity_score": 25,
       "link_count": 2,
       "broken_links": [],
       "hosts": {
@@ -1209,10 +1209,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 2,
@@ -1344,7 +1344,7 @@
     },
     "ui_22": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 2,
@@ -1364,9 +1364,9 @@
     },
     "ui_23": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
-      "activity_score": 18,
+      "activity_score": 17,
       "link_count": 6,
       "broken_links": [],
       "hosts": {
@@ -1381,10 +1381,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 5,
@@ -1643,7 +1643,7 @@
     },
     "ui_24": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 3,
@@ -1662,9 +1662,9 @@
     },
     "ui_25": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 79,
+      "activity_score": 78,
       "link_count": 4,
       "broken_links": [],
       "hosts": {
@@ -1680,10 +1680,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 2,
@@ -1726,9 +1726,9 @@
             "stars": 21
           },
           "huggingface": {
-            "downloads_30d": 147,
-            "downloads_all_time": 1496,
-            "likes": 0
+            "downloads_30d": 114,
+            "downloads_all_time": 1509,
+            "likes": 1
           }
         },
         "license": {
@@ -1809,9 +1809,9 @@
             "gated": false,
             "last_change_at": "2026-11-18",
             "created_at": "2023-01-27",
-            "likes": 0,
-            "downloads_30d": 147,
-            "downloads_all_time": 1496,
+            "likes": 1,
+            "downloads_30d": 114,
+            "downloads_all_time": 1509,
             "license": [
               {
                 "status": "detected",
@@ -1869,7 +1869,7 @@
     },
     "ui_26": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 2,
@@ -1887,7 +1887,7 @@
     },
     "ui_27": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
       "activity_score": 10,
       "link_count": 3,
@@ -1903,10 +1903,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 3,
@@ -2083,9 +2083,9 @@
     },
     "ui_28": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 70,
+      "activity_score": 69,
       "link_count": 3,
       "broken_links": [],
       "hosts": {
@@ -2101,10 +2101,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -2147,8 +2147,8 @@
             "stars": 15
           },
           "huggingface": {
-            "downloads_30d": 379,
-            "downloads_all_time": 1302,
+            "downloads_30d": 373,
+            "downloads_all_time": 1378,
             "likes": 5
           }
         },
@@ -2231,8 +2231,8 @@
             "last_change_at": "2026-06-04",
             "created_at": "2026-06-04",
             "likes": 5,
-            "downloads_30d": 379,
-            "downloads_all_time": 1302,
+            "downloads_30d": 373,
+            "downloads_all_time": 1378,
             "license": [
               {
                 "status": "detected",
@@ -2255,9 +2255,9 @@
     },
     "ui_29": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
-      "activity_score": 23,
+      "activity_score": 22,
       "link_count": 3,
       "broken_links": [
         "https://dataexplorer.ts.adex.org.in/dataset/583e8f01-160e-4f51-bde5-31dc7f2a5887"
@@ -2274,10 +2274,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -2378,7 +2378,7 @@
     },
     "ui_31": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
       "activity_score": 46,
       "link_count": 3,
@@ -2395,10 +2395,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 2,
@@ -2584,7 +2584,7 @@
     },
     "ui_32": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
       "activity_score": 39,
       "link_count": 1,
@@ -2600,10 +2600,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -2704,9 +2704,9 @@
     },
     "ui_33": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 48,
+      "activity_score": 49,
       "link_count": 7,
       "broken_links": [],
       "hosts": {
@@ -2721,10 +2721,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -2750,8 +2750,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 30,
-            "downloads_all_time": 329,
+            "downloads_30d": 37,
+            "downloads_all_time": 341,
             "likes": 1
           }
         },
@@ -2805,8 +2805,8 @@
             "last_change_at": "2026-01-24",
             "created_at": "2026-01-24",
             "likes": 1,
-            "downloads_30d": 30,
-            "downloads_all_time": 329,
+            "downloads_30d": 37,
+            "downloads_all_time": 341,
             "license": [
               {
                 "status": "detected",
@@ -2901,7 +2901,7 @@
     },
     "ui_34": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 36,
       "link_count": 3,
@@ -2919,10 +2919,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -2963,8 +2963,8 @@
             "stars": 0
           },
           "zenodo": {
-            "downloads": 254,
-            "views": 233
+            "downloads": 261,
+            "views": 239
           }
         },
         "license": {
@@ -3046,8 +3046,8 @@
             "versions_total": 1,
             "versions_in_window": 0,
             "last_change_at": "2025-07-28",
-            "downloads_all_time": 254,
-            "views_all_time": 233,
+            "downloads_all_time": 261,
+            "views_all_time": 239,
             "license": [
               {
                 "status": "detected",
@@ -3065,7 +3065,7 @@
     },
     "ui_35": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 2,
@@ -3086,9 +3086,9 @@
     },
     "ui_36": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
-      "activity_score": 20,
+      "activity_score": 19,
       "link_count": 2,
       "broken_links": [],
       "hosts": {
@@ -3103,10 +3103,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -3124,8 +3124,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 105,
-            "downloads_all_time": 556,
+            "downloads_30d": 77,
+            "downloads_all_time": 568,
             "likes": 5
           }
         },
@@ -3175,8 +3175,8 @@
             "last_change_at": "2024-03-29",
             "created_at": "2024-02-04",
             "likes": 5,
-            "downloads_30d": 105,
-            "downloads_all_time": 556,
+            "downloads_30d": 77,
+            "downloads_all_time": 568,
             "license": [
               {
                 "status": "detected",
@@ -3204,9 +3204,9 @@
     },
     "ui_37": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
-      "activity_score": 22,
+      "activity_score": 21,
       "link_count": 3,
       "broken_links": [],
       "hosts": {
@@ -3220,10 +3220,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -3249,8 +3249,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 246,
-            "downloads_all_time": 3455,
+            "downloads_30d": 186,
+            "downloads_all_time": 3481,
             "likes": 1
           }
         },
@@ -3292,8 +3292,8 @@
             "last_change_at": "2024-04-27",
             "created_at": "2024-01-08",
             "likes": 1,
-            "downloads_30d": 162,
-            "downloads_all_time": 2062,
+            "downloads_30d": 126,
+            "downloads_all_time": 2080,
             "license": [
               {
                 "status": "detected",
@@ -3327,8 +3327,8 @@
             "last_change_at": "2024-04-27",
             "created_at": "2024-01-25",
             "likes": 0,
-            "downloads_30d": 66,
-            "downloads_all_time": 770,
+            "downloads_30d": 46,
+            "downloads_all_time": 775,
             "license": [
               {
                 "status": "detected",
@@ -3362,8 +3362,8 @@
             "last_change_at": "2024-04-27",
             "created_at": "2024-02-20",
             "likes": 0,
-            "downloads_30d": 18,
-            "downloads_all_time": 623,
+            "downloads_30d": 14,
+            "downloads_all_time": 626,
             "license": [
               {
                 "status": "detected",
@@ -3386,9 +3386,9 @@
     },
     "ui_38": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 39,
+      "activity_score": 38,
       "link_count": 2,
       "broken_links": [],
       "hosts": {
@@ -3403,10 +3403,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -3507,7 +3507,7 @@
     },
     "ui_39": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 60,
       "link_count": 1,
@@ -3523,10 +3523,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -3550,8 +3550,8 @@
         },
         "reuse": {
           "zenodo": {
-            "downloads": 10163,
-            "views": 1567
+            "downloads": 10293,
+            "views": 1637
           }
         },
         "license": {
@@ -3596,8 +3596,8 @@
             "versions_total": 1,
             "versions_in_window": 1,
             "last_change_at": "2026-11-02",
-            "downloads_all_time": 10163,
-            "views_all_time": 1567,
+            "downloads_all_time": 10293,
+            "views_all_time": 1637,
             "license": [
               {
                 "status": "detected",
@@ -3615,7 +3615,7 @@
     },
     "ui_40": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 2,
@@ -3633,7 +3633,7 @@
     },
     "ui_42": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
       "activity_score": 39,
       "link_count": 2,
@@ -3649,10 +3649,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 2,
@@ -3788,7 +3788,7 @@
     },
     "ui_44": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 60,
       "link_count": 1,
@@ -3804,10 +3804,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -3831,8 +3831,8 @@
         },
         "reuse": {
           "zenodo": {
-            "downloads": 296,
-            "views": 1842
+            "downloads": 301,
+            "views": 1855
           }
         },
         "license": {
@@ -3877,8 +3877,8 @@
             "versions_total": 1,
             "versions_in_window": 0,
             "last_change_at": "2024-08-21",
-            "downloads_all_time": 296,
-            "views_all_time": 1842,
+            "downloads_all_time": 301,
+            "views_all_time": 1855,
             "license": [
               {
                 "status": "detected",
@@ -3896,9 +3896,9 @@
     },
     "ui_45": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 56,
+      "activity_score": 55,
       "link_count": 1,
       "broken_links": [],
       "hosts": {
@@ -3912,10 +3912,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -4016,7 +4016,7 @@
     },
     "ui_46": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4034,7 +4034,7 @@
     },
     "ui_47": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4052,7 +4052,7 @@
     },
     "ui_50": {
       "availability": "unavailable",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4072,7 +4072,7 @@
     },
     "ui_51": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 3,
@@ -4090,7 +4090,7 @@
     },
     "ui_52": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4108,7 +4108,7 @@
     },
     "ui_53": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": 45,
       "link_count": 2,
@@ -4125,10 +4125,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -4171,8 +4171,8 @@
             "stars": 43
           },
           "huggingface": {
-            "downloads_30d": 106,
-            "downloads_all_time": 7903,
+            "downloads_30d": 109,
+            "downloads_all_time": 7933,
             "likes": 6
           }
         },
@@ -4251,8 +4251,8 @@
             "last_change_at": "2022-06-27",
             "created_at": "2022-03-02",
             "likes": 6,
-            "downloads_30d": 106,
-            "downloads_all_time": 7903,
+            "downloads_30d": 109,
+            "downloads_all_time": 7933,
             "license": [
               {
                 "status": "none",
@@ -4275,7 +4275,7 @@
     },
     "ui_54": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4293,7 +4293,7 @@
     },
     "ui_55": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4311,9 +4311,9 @@
     },
     "ui_56": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 66,
+      "activity_score": 65,
       "link_count": 4,
       "broken_links": [],
       "hosts": {
@@ -4329,10 +4329,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -4375,8 +4375,8 @@
             "stars": 0
           },
           "huggingface": {
-            "downloads_30d": 143,
-            "downloads_all_time": 2893,
+            "downloads_30d": 121,
+            "downloads_all_time": 2920,
             "likes": 0
           }
         },
@@ -4430,8 +4430,8 @@
             "last_change_at": "2026-06-18",
             "created_at": "2022-05-20",
             "likes": 0,
-            "downloads_30d": 36,
-            "downloads_all_time": 1347,
+            "downloads_30d": 26,
+            "downloads_all_time": 1351,
             "license": [
               {
                 "status": "none",
@@ -4460,8 +4460,8 @@
             "last_change_at": "2022-12-21",
             "created_at": "2022-12-21",
             "likes": 0,
-            "downloads_30d": 107,
-            "downloads_all_time": 1546,
+            "downloads_30d": 95,
+            "downloads_all_time": 1569,
             "license": [
               {
                 "status": "detected",
@@ -4519,7 +4519,7 @@
     },
     "ui_57": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4537,7 +4537,7 @@
     },
     "ui_59": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
       "activity_score": 20,
       "link_count": 2,
@@ -4554,10 +4554,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -4583,8 +4583,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 107,
-            "downloads_all_time": 1546,
+            "downloads_30d": 95,
+            "downloads_all_time": 1569,
             "likes": 0
           }
         },
@@ -4626,8 +4626,8 @@
             "last_change_at": "2022-12-21",
             "created_at": "2022-12-21",
             "likes": 0,
-            "downloads_30d": 107,
-            "downloads_all_time": 1546,
+            "downloads_30d": 95,
+            "downloads_all_time": 1569,
             "license": [
               {
                 "status": "detected",
@@ -4650,7 +4650,7 @@
     },
     "ui_60": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 60,
       "link_count": 2,
@@ -4669,9 +4669,9 @@
     },
     "ui_61": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
-      "activity_score": 24,
+      "activity_score": 23,
       "link_count": 6,
       "broken_links": [],
       "hosts": {
@@ -4685,10 +4685,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -4714,8 +4714,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 572,
-            "downloads_all_time": 29568,
+            "downloads_30d": 531,
+            "downloads_all_time": 29684,
             "likes": 7
           }
         },
@@ -4769,8 +4769,8 @@
             "last_change_at": "2022-11-04",
             "created_at": "2022-06-07",
             "likes": 5,
-            "downloads_30d": 248,
-            "downloads_all_time": 23740,
+            "downloads_30d": 214,
+            "downloads_all_time": 23782,
             "license": [
               {
                 "status": "detected",
@@ -4800,7 +4800,7 @@
             "created_at": "2022-10-19",
             "likes": 1,
             "downloads_30d": 91,
-            "downloads_all_time": 1225,
+            "downloads_all_time": 1251,
             "license": [
               {
                 "status": "detected",
@@ -4829,8 +4829,8 @@
             "last_change_at": "2023-09-11",
             "created_at": "2023-08-23",
             "likes": 1,
-            "downloads_30d": 142,
-            "downloads_all_time": 2446,
+            "downloads_30d": 141,
+            "downloads_all_time": 2477,
             "license": [
               {
                 "status": "detected",
@@ -4859,8 +4859,8 @@
             "last_change_at": "2023-10-02",
             "created_at": "2023-10-02",
             "likes": 0,
-            "downloads_30d": 6,
-            "downloads_all_time": 262,
+            "downloads_30d": 10,
+            "downloads_all_time": 268,
             "license": [
               {
                 "status": "detected",
@@ -4889,8 +4889,8 @@
             "last_change_at": "2023-09-05",
             "created_at": "2023-09-05",
             "likes": 0,
-            "downloads_30d": 71,
-            "downloads_all_time": 1494,
+            "downloads_30d": 65,
+            "downloads_all_time": 1503,
             "license": [
               {
                 "status": "detected",
@@ -4919,8 +4919,8 @@
             "last_change_at": "2023-06-13",
             "created_at": "2023-06-11",
             "likes": 0,
-            "downloads_30d": 14,
-            "downloads_all_time": 401,
+            "downloads_30d": 10,
+            "downloads_all_time": 403,
             "license": [
               {
                 "status": "none",
@@ -4943,7 +4943,7 @@
     },
     "ui_63": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4961,7 +4961,7 @@
     },
     "ui_64": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4979,7 +4979,7 @@
     },
     "ui_65": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -4997,7 +4997,7 @@
     },
     "ui_66": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5015,7 +5015,7 @@
     },
     "ui_67": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5033,7 +5033,7 @@
     },
     "ui_68": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5051,7 +5051,7 @@
     },
     "ui_69": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5069,7 +5069,7 @@
     },
     "ui_70": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5087,7 +5087,7 @@
     },
     "ui_71": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5105,7 +5105,7 @@
     },
     "ui_72": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5123,7 +5123,7 @@
     },
     "ui_73": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5141,7 +5141,7 @@
     },
     "ui_74": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5159,7 +5159,7 @@
     },
     "ui_75": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
       "activity_score": 11,
       "link_count": 2,
@@ -5176,10 +5176,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -5280,7 +5280,7 @@
     },
     "ui_78": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
       "activity_score": 26,
       "link_count": 2,
@@ -5296,10 +5296,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -5325,8 +5325,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 480,
-            "downloads_all_time": 3705,
+            "downloads_30d": 454,
+            "downloads_all_time": 3801,
             "likes": 7
           }
         },
@@ -5374,8 +5374,8 @@
             "last_change_at": "2024-09-26",
             "created_at": "2024-06-28",
             "likes": 2,
-            "downloads_30d": 418,
-            "downloads_all_time": 3161,
+            "downloads_30d": 384,
+            "downloads_all_time": 3243,
             "license": [
               {
                 "status": "detected",
@@ -5404,8 +5404,8 @@
             "last_change_at": "2024-09-26",
             "created_at": "2024-06-28",
             "likes": 5,
-            "downloads_30d": 62,
-            "downloads_all_time": 544,
+            "downloads_30d": 70,
+            "downloads_all_time": 558,
             "license": [
               {
                 "status": "detected",
@@ -5428,9 +5428,9 @@
     },
     "ui_79": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
-      "activity_score": 19,
+      "activity_score": 18,
       "link_count": 2,
       "broken_links": [],
       "hosts": {
@@ -5445,10 +5445,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -5549,9 +5549,9 @@
     },
     "ui_80": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 52,
+      "activity_score": 51,
       "link_count": 3,
       "broken_links": [
         "https://irradiation-portal-55883164704.europe-west1.run.app/",
@@ -5569,10 +5569,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -5680,7 +5680,7 @@
     },
     "ui_81": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5696,10 +5696,10 @@
       },
       "oss": {
         "status": "unreadable",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -5729,7 +5729,7 @@
     },
     "ui_82": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
@@ -5747,7 +5747,7 @@
     },
     "ui_83": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "stable_archive",
       "activity_score": 60,
       "link_count": 1,
@@ -5764,12 +5764,14 @@
       "oss": null
     },
     "ui_85": {
-      "availability": "available",
-      "checked_at": "2026-12-15",
+      "availability": "unavailable",
+      "checked_at": "2026-12-21",
       "context": null,
       "activity_score": null,
       "link_count": 1,
-      "broken_links": [],
+      "broken_links": [
+        "https://brs.go.ke/"
+      ],
       "hosts": {
         "website": 1
       },
@@ -5783,7 +5785,7 @@
     },
     "ui_86": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
       "activity_score": 53,
       "link_count": 2,
@@ -5799,10 +5801,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 0,
@@ -5828,8 +5830,8 @@
         "releases": {},
         "reuse": {
           "huggingface": {
-            "downloads_30d": 85,
-            "downloads_all_time": 575,
+            "downloads_30d": 88,
+            "downloads_all_time": 600,
             "likes": 0
           }
         },
@@ -5871,8 +5873,8 @@
             "last_change_at": "2025-11-06",
             "created_at": "2025-09-29",
             "likes": 0,
-            "downloads_30d": 81,
-            "downloads_all_time": 485,
+            "downloads_30d": 85,
+            "downloads_all_time": 508,
             "license": [
               {
                 "status": "detected",
@@ -5901,8 +5903,8 @@
             "last_change_at": "2026-02-02",
             "created_at": "2025-08-14",
             "likes": 0,
-            "downloads_30d": 4,
-            "downloads_all_time": 90,
+            "downloads_30d": 3,
+            "downloads_all_time": 92,
             "license": [
               {
                 "status": "detected",
@@ -5925,9 +5927,9 @@
     },
     "ui_87": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "recently_updated",
-      "activity_score": 82,
+      "activity_score": 81,
       "link_count": 6,
       "broken_links": [],
       "hosts": {
@@ -5942,10 +5944,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
@@ -5988,8 +5990,8 @@
             "stars": 3
           },
           "huggingface": {
-            "downloads_30d": 1311,
-            "downloads_all_time": 7885,
+            "downloads_30d": 1302,
+            "downloads_all_time": 8001,
             "likes": 5
           }
         },
@@ -6037,8 +6039,8 @@
             "last_change_at": "2026-09-03",
             "created_at": "2025-10-08",
             "likes": 1,
-            "downloads_30d": 1091,
-            "downloads_all_time": 5269,
+            "downloads_30d": 1066,
+            "downloads_all_time": 5314,
             "license": [
               {
                 "status": "detected",
@@ -6067,8 +6069,8 @@
             "last_change_at": "2026-03-11",
             "created_at": "2025-10-09",
             "likes": 1,
-            "downloads_30d": 201,
-            "downloads_all_time": 1029,
+            "downloads_30d": 223,
+            "downloads_all_time": 1097,
             "license": [
               {
                 "status": "detected",
@@ -6127,8 +6129,8 @@
             "last_change_at": "2026-03-11",
             "created_at": "2026-01-07",
             "likes": 0,
-            "downloads_30d": 19,
-            "downloads_all_time": 1587,
+            "downloads_30d": 13,
+            "downloads_all_time": 1590,
             "license": [
               {
                 "status": "detected",
@@ -6216,7 +6218,7 @@
     },
     "ui_89": {
       "availability": "available",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-21",
       "context": "no_recent_updates",
       "activity_score": 0,
       "link_count": 1,
@@ -6232,10 +6234,10 @@
       },
       "oss": {
         "status": "measured",
-        "measured_at": "2026-12-15",
+        "measured_at": "2026-12-21",
         "window": {
-          "start": "2025-12-16",
-          "end": "2026-12-15"
+          "start": "2025-12-22",
+          "end": "2026-12-21"
         },
         "scope": {
           "github": 1,
